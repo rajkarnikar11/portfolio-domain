@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import type { AudienceTab, Mockup } from "@/lib/types";
 import { Check, Icon } from "./Icon";
 
@@ -135,14 +135,46 @@ function Bullets({ items, small }: { items: string[]; small?: boolean }) {
 }
 
 const chipPos = [
-  { top: 90, right: 300, animationDelay: "0.15s" },
-  { top: 250, left: 340, animationDelay: "0.27s" },
-  { bottom: 80, right: 300, animationDelay: "0.39s" },
+  // delays start as the slide settles
+  { top: 90, right: 300, animationDelay: "0.45s" },
+  { top: 250, left: 340, animationDelay: "0.57s" },
+  { bottom: 80, right: 300, animationDelay: "0.69s" },
 ] as const;
 
 export function Audience({ title, intro, tabs, email }: { title: string; intro: string; tabs: AudienceTab[]; email?: string }) {
   const [active, setActive] = useState(0);
   const uid = useId();
+  const accRefs = useRef<(HTMLDetailsElement | null)[]>([]);
+
+  // Hero chips link to #who-<mockup>: select that tab and scroll to it.
+  useEffect(() => {
+    const select = (hash: string) => {
+      const m = /^#who-(\w+)$/.exec(hash);
+      if (!m) return false;
+      const i = tabs.findIndex((t) => t.mockup === m[1]);
+      if (i < 0) return false;
+      setActive(i);
+      const acc = accRefs.current[i];
+      if (acc) acc.open = true;
+      requestAnimationFrame(() => {
+        const mobile = !window.matchMedia("(min-width: 768px)").matches;
+        const target = mobile && acc ? acc : document.getElementById("who");
+        target?.scrollIntoView({ block: "start" });
+      });
+      return true;
+    };
+
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.('a[href^="#who-"]');
+      if (!a || !select(a.getAttribute("href")!)) return;
+      e.preventDefault();
+      history.replaceState(null, "", "#who");
+    };
+
+    if (select(location.hash)) history.replaceState(null, "", "#who");
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, [tabs]);
 
   return (
     <section id="who" className="bg-blush">
@@ -170,13 +202,16 @@ export function Audience({ title, intro, tabs, email }: { title: string; intro: 
               </button>
             ))}
           </div>
+          <div className="car">
+          <div className="track" style={{ "--i": active } as CSSProperties}>
           {tabs.map((t, i) => (
             <div
               key={t.tabLabel}
               role="tabpanel"
               id={`${uid}-p${i}`}
               aria-labelledby={`${uid}-t${i}`}
-              hidden={active !== i}
+              aria-hidden={active !== i}
+              inert={active !== i}
               className={`pan ${active === i ? "on" : ""}`}
               style={{ gap: 72, alignItems: "center", paddingTop: 40 }}
             >
@@ -201,6 +236,8 @@ export function Audience({ title, intro, tabs, email }: { title: string; intro: 
               </div>
             </div>
           ))}
+          </div>
+          </div>
           <div style={{ marginTop: 32 }}>
             <p style={{ margin: 0, fontSize: 17, color: "#35181F" }}>
               Not on the list? If you&rsquo;re independent and proud of it,{" "}
@@ -212,7 +249,7 @@ export function Audience({ title, intro, tabs, email }: { title: string; intro: 
         {/* mobile accordion */}
         <div className="mt-[22px] px-5 md:hidden">
           {tabs.map((t, i) => (
-            <details key={t.tabLabel} className="acc" name={`${uid}-acc`} open={i === 0}>
+            <details key={t.tabLabel} ref={(el) => { accRefs.current[i] = el; }} className="acc" name={`${uid}-acc`} open={i === 0}>
               <summary>
                 <span className="ai"><Icon name={t.icon} size={20} /></span>
                 <span style={{ flex: 1 }}>{t.tabLabel}</span>

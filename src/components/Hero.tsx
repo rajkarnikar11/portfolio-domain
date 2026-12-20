@@ -1,12 +1,13 @@
-import type { SiteSettings } from "@/lib/types";
+import type { Mockup, SiteSettings } from "@/lib/types";
 import { TalkButton } from "./TalkButton";
 
-const chips = [
-  { label: "Cafés", path: <><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z" fill="currentColor" /><path d="M17 10h2a2 2 0 0 1 0 4h-2" /><path d="M8 3v2M12 3v2" /></> },
-  { label: "Bars", path: <><path d="M5 4h14l-7 8z" fill="currentColor" /><path d="M12 12v8M8 20h8" /></> },
-  { label: "Shops", path: <><path d="M5 8h14l-1 12H6z" fill="currentColor" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></> },
+const chips: { label: string; mockup: Mockup; path: React.ReactNode }[] = [
+  { label: "Cafés", mockup: "cafe", path: <><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z" fill="currentColor" /><path d="M17 10h2a2 2 0 0 1 0 4h-2" /><path d="M8 3v2M12 3v2" /></> },
+  { label: "Bars", mockup: "bar", path: <><path d="M5 4h14l-7 8z" fill="currentColor" /><path d="M12 12v8M8 20h8" /></> },
+  { label: "Shops", mockup: "shop", path: <><path d="M5 8h14l-1 12H6z" fill="currentColor" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></> },
   {
     label: "Studios",
+    mockup: "studio",
     path: (
       <>
         <path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.4-4-8-9-8z" fill="currentColor" />
@@ -27,12 +28,16 @@ export function Hero({ s }: { s: SiteSettings }) {
       <div className="flex min-w-0 flex-[1.4_1_480px] flex-col gap-[22px] md:gap-7">
         <span className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 self-start font-mono text-[12px] text-ox md:-mb-3 md:gap-x-4 md:gap-y-2 md:text-[13px]">
           {chips.map((c) => (
-            <span key={c.label} className="hchip inline-flex items-center gap-1.5">
+            <a
+              key={c.label}
+              href={`#who-${c.mockup}`}
+              className="hchip inline-flex items-center gap-1.5 text-inherit no-underline"
+            >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 {c.path}
               </svg>
               {c.label}
-            </span>
+            </a>
           ))}
         </span>
 

@@ -14,23 +14,19 @@ export default defineConfig({
   plugins: [
     structureTool({
       structure: (S) =>
+        // Only these sections are read by the site (see src/lib/content.ts).
+        // The other schema types stay registered so they're ready to re-enable.
         S.list()
           .title("Content")
           .items([
-            S.listItem()
-              .title("Site settings")
-              .id("siteSettings")
-              .child(S.document().schemaType("siteSettings").documentId("siteSettings")),
-            S.divider(),
-            S.documentTypeListItem("work").title("Recent work"),
-            S.documentTypeListItem("faq").title("FAQ"),
             S.documentTypeListItem("service").title("Services"),
-            S.documentTypeListItem("step").title("Steps"),
-            S.documentTypeListItem("audience").title("Who it's for"),
-            S.documentTypeListItem("problem").title("Sound familiar"),
-            S.documentTypeListItem("fixItem").title("Fix list"),
+            S.documentTypeListItem("faq").title("FAQ"),
           ]),
     }),
   ],
   schema: { types: schemaTypes },
+  document: {
+    newDocumentOptions: (prev) =>
+      prev.filter((t) => t.templateId === "service" || t.templateId === "faq"),
+  },
 });

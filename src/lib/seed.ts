@@ -1,9 +1,9 @@
 import type { SiteContent } from "./types";
 
 /**
- * Sample content that mirrors the final design.
- * The site shows this when Sanity is not configured, or when a section
- * has no published documents yet.
+ * Static site content. Edit text here for every section except Services and
+ * FAQ, which come from Sanity (these entries are only their fallback when
+ * Sanity is not configured or has nothing published).
  */
 export const seed: SiteContent = {
   settings: {
