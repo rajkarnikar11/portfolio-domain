@@ -1466,3 +1466,32 @@ body {
     filter: drop-shadow(0 0 4px rgba(140, 43, 66, 0.5)) drop-shadow(0 0 10px rgba(140, 43, 66, 0.25));
   }
 }
+
+/* Header: solid ivory at rest; a soft gradient that fades into the page once scrolled. */
+.site-header {}
+
+/* .site-header[data-scrolled] {
+  background: linear-gradient(to bottom,
+      rgb(250 246 241 / 1) 45%,
+      rgb(250 246 241 / .97) 55%,
+      rgb(250 246 241 / .9) 63%,
+      rgb(250 246 241 / .78) 71%,
+      rgb(250 246 241 / .6) 79%,
+      rgb(250 246 241 / .4) 86%,
+      rgb(250 246 241 / .22) 90%,
+      rgb(250 246 241 / 0) 100%,
+
+      transparent);
+} */
+
+
+
+.site-header[data-scrolled]::after {
+  opacity: 1;
+}
+
+@media (min-width: 48rem) {
+  .site-header::after {
+    height: 40px;
+  }
+}

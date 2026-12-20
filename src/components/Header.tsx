@@ -50,12 +50,8 @@ export function Header({ email, location }: { email: string; location: string })
 
   return (
     <header
-      className={`sticky top-0 z-40  text-ox transition-[background-color,border-color] duration-300 ${open
-        ? "border-transparent bg-ivory"
-        : scrolled
-          ? "border-[#EDE1DB]/40 bg-ivory/95 backdrop-blur-xs"
-          : "border-transparent bg-ivory"
-        }`}
+      className="site-header bg-ivory/90 backdrop-blur-sm sticky top-0 z-40 text-ox"
+      data-scrolled={scrolled && !open ? "" : undefined}
     >
       <div className="mx-auto grid max-w-[1200px] grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 py-2.5 md:gap-4 md:px-8 md:py-[18px]">
         {/* left: nav (desktop) / menu button (mobile) */}
