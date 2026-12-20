@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { TalkButton } from "./TalkButton";
 
 const links = [
@@ -30,6 +30,9 @@ function Brand() {
 export function Header({ email, location }: { email: string; location: string }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [origin, setOrigin] = useState({ x: 42, y: 32 });
+  const btnRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -48,78 +51,87 @@ export function Header({ email, location }: { email: string; location: string })
     };
   }, [open]);
 
+  const toggle = () => {
+    // transform-origin is relative to the panel, so measure the button centre from the
+    // panel's untransformed corner (offsetLeft/Top ignore the scale transform).
+    const r = btnRef.current?.getBoundingClientRect();
+    const p = panelRef.current;
+    if (r && p) setOrigin({ x: r.left + r.width / 2 - p.offsetLeft, y: r.top + r.height / 2 - p.offsetTop });
+    setOpen((v) => !v);
+  };
+
   return (
-    <header
-      className="site-header bg-ivory/90 backdrop-blur-sm sticky top-0 z-40 text-ox"
-      data-scrolled={scrolled && !open ? "" : undefined}
-    >
-      <div className="mx-auto grid max-w-[1200px] grid-cols-[auto_1fr_auto] items-center gap-2 px-5 py-2.5 min-[400px]:px-6 md:grid-cols-[1fr_auto_1fr] md:gap-4 md:px-8 md:py-[18px]">
-        {/* left: nav (desktop) / menu button (mobile + tablet) */}
-        <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex justify-self-start">
-          {links.map((l) => (
-            <a key={l.href} href={l.href} className="px-3.5 py-3 font-nav text-[12px] font-semibold uppercase tracking-[.16em] no-underline hover:text-wine">
-              {l.label}
-            </a>
-          ))}
-        </nav>
-        <button
-          type="button"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          onClick={() => setOpen((v) => !v)}
-          className="inline-flex h-11 w-11 items-center justify-center justify-self-start rounded-xl border border-line bg-transparent lg:hidden"
-        >
-          {open ? (
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#35181F" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-              <path d="M5 5l14 14M19 5L5 19" />
-            </svg>
-          ) : (
-            <span className="flex flex-col gap-[5px]">
-              <span className="h-0.5 w-[18px] bg-ox" />
-              <span className="h-0.5 w-[18px] bg-ox" />
-              <span className="h-0.5 w-3 bg-ox" />
+    <>
+      <header
+        className="site-header bg-ivory/90 backdrop-blur-sm sticky top-0 z-40 text-ox"
+        data-scrolled={scrolled && !open ? "" : undefined}
+      >
+        <div className="mx-auto grid max-w-[1200px] grid-cols-[auto_1fr_auto] items-center gap-2 px-5 py-2.5 min-[400px]:px-6 md:grid-cols-[1fr_auto_1fr] md:gap-4 md:px-8 md:py-[18px]">
+          {/* left: nav (desktop) / menu button (mobile + tablet) */}
+          <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex justify-self-start">
+            {links.map((l) => (
+              <a key={l.href} href={l.href} className="px-3.5 py-3 font-nav text-[12px] font-semibold uppercase tracking-[.16em] no-underline hover:text-wine">
+                {l.label}
+              </a>
+            ))}
+          </nav>
+          <button
+            type="button"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            ref={btnRef}
+            onClick={toggle}
+            className="inline-flex h-11 w-11 items-center justify-center justify-self-start rounded-xl border border-line bg-transparent lg:hidden"
+          >
+            <span className="hb" data-open={open ? "" : undefined} aria-hidden="true">
+              <span />
+              <span />
+              <span />
             </span>
-          )}
-        </button>
+          </button>
 
-        <span className="justify-self-center">
-          <Brand />
-        </span>
+          <span className="justify-self-center">
+            <Brand />
+          </span>
 
-        <span className="justify-self-end">
-          <TalkButton
-            className="max-md:h-10 max-md:w-auto max-md:px-3 max-md:text-[12px] min-[400px]:max-md:px-3.5 min-[400px]:max-md:text-[13px]"
-            arrowClassName="max-md:hidden"
-          />
-        </span>
-      </div>
+          <span className="justify-self-end">
+            <TalkButton
+              className="max-md:h-10 max-md:w-auto max-md:px-3 max-md:text-[12px] min-[400px]:max-md:px-3.5 min-[400px]:max-md:text-[13px]"
+              arrowClassName="max-md:hidden"
+            />
+          </span>
+        </div>
+      </header>
 
-      {/* mobile menu */}
+      {/* mobile menu: sibling of <header>, because the header's backdrop-filter would
+        trap a fixed child inside its own box and stacking context */}
       <div
         id="mobile-menu"
-        hidden={!open}
-        className="fixed inset-x-0 top-[64px] bottom-0 z-30 overflow-y-auto bg-ivory px-6 pb-10 pt-4 md:top-[88px] md:px-8 lg:hidden"
+        ref={panelRef}
+        data-open={open ? "" : undefined}
+        inert={!open}
+        style={{ "--mx": `${origin.x}px`, "--my": `${origin.y}px` } as CSSProperties}
+        className="mm-panel fixed inset-0 z-30 overflow-y-auto bg-ivory px-6 pb-10 pt-[80px] md:px-8 md:pt-[104px] lg:hidden"
       >
         <nav aria-label="Mobile">
           {links.map((l, i) => (
-            <a key={l.href} href={l.href} className="mm-link" onClick={() => setOpen(false)}>
+            <a key={l.href} href={l.href} className="mm-link mm-item" style={{ "--i": i } as CSSProperties} onClick={() => setOpen(false)}>
               <small>{String(i + 1).padStart(2, "0")}</small>
               {l.label}
             </a>
           ))}
         </nav>
-        <TalkButton
-          onClick={() => setOpen(false)}
-          className="mt-8 w-full"
-        />
-        <p className="mt-8 mb-1 font-mono text-[13px]">
-          <a href={`mailto:${email}`} className="text-wine">{email}</a>
-        </p>
-        <p className="m-0 font-mono text-[11px] uppercase tracking-[.04em] text-mute">
+        <div className="mm-item" style={{ "--i": links.length } as CSSProperties}>
+          <TalkButton onClick={() => setOpen(false)} className="mt-8 w-full" />
+          {/* <p className="mt-8 mb-1 font-mono text-[13px]">
+            <a href={`mailto:${email}`} className="text-wine">{email}</a>
+          </p> */}
+          {/* <p className="m-0 font-mono text-[11px] uppercase tracking-[.04em] text-mute">
           {location} · working with international clients
-        </p>
+        </p> */}
+        </div>
       </div>
-    </header>
+    </>
   );
 }
