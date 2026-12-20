@@ -80,7 +80,7 @@ function Preview({ kind }: { kind: ServicePreview }) {
 export function Services({ title, items }: { title: string; items: Service[] }) {
   return (
     <section id="services" className="bg-ivory">
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-5 px-5 pb-[52px] pt-14 md:gap-10 md:px-8 md:py-28">
+      <div className="mx-auto flex max-w-[1200px] flex-col gap-5 px-6 pb-[52px] pt-14 md:gap-10 md:px-8 md:py-28">
         <div className="flex flex-col gap-3">
           <span className="font-mono text-[12px] text-wine md:text-[14px]">What you get</span>
           <h2 className="m-0 max-w-[760px] font-head text-[30px] font-semibold leading-[1.1] tracking-[-0.025em] md:text-[44px]">{title}</h2>

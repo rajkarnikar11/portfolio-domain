@@ -23,6 +23,14 @@ export function Faq({ items }: { items: FaqItem[] }) {
   const motion = (): ScrollBehavior =>
     window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
 
+  const goToDot = (i: number) => {
+    const el = chips.current;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    el.scrollTo({ left: (max * i) / (dots - 1), behavior: motion() });
+    setDot(i);
+  };
+
   // Keep the active tab visible in the horizontal chip row without scrolling the page.
   const revealChip = (i: number) => {
     const row = chips.current;
@@ -68,7 +76,7 @@ export function Faq({ items }: { items: FaqItem[] }) {
 
   return (
     <section id="faqs" className="bg-blush">
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-4 px-5 pb-14 pt-14 md:gap-2 md:px-8 md:pb-28 md:pt-[88px]">
+      <div className="mx-auto flex max-w-[1200px] flex-col gap-4 px-6 pb-14 pt-14 md:gap-2 md:px-8 md:pb-28 md:pt-[88px]">
         <div className="flex flex-col gap-3">
           <span className="font-mono text-[12px] text-wine md:text-[14px]">You might be wondering</span>
           <h2 className="m-0 font-head text-[32px] font-semibold leading-[1.1] tracking-[-0.025em] md:text-[40px] md:tracking-[-0.02em]">FAQ</h2>
@@ -96,9 +104,18 @@ export function Faq({ items }: { items: FaqItem[] }) {
                 </button>
               ))}
             </div>
-            <div aria-hidden="true" className="mt-2 flex justify-center gap-1.5 md:hidden">
+            <div className="mt-1 flex justify-center md:hidden" role="group" aria-label="Scroll questions">
               {Array.from({ length: dots }).map((_, i) => (
-                <span key={i} className={`dot ${i === dot ? "on" : ""}`} />
+                <button
+                  key={i}
+                  type="button"
+                  className="dot-btn"
+                  aria-label={`Show question set ${i + 1} of ${dots}`}
+                  aria-current={i === dot ? "true" : undefined}
+                  onClick={() => goToDot(i)}
+                >
+                  <span className={`dot ${i === dot ? "on" : ""}`} />
+                </button>
               ))}
             </div>
           </div>

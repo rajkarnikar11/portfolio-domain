@@ -44,10 +44,20 @@ export function Familiar({ title, closing, cards }: { title: string; closing: st
     setActive(Math.min(cards.length - 1, Math.max(0, Math.round(el.scrollLeft / step))));
   };
 
+  const goTo = (i: number) => {
+    const el = rail.current;
+    const first = el?.firstElementChild as HTMLElement | null;
+    const card = el?.children[i] as HTMLElement | undefined;
+    if (!el || !first || !card) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollTo({ left: card.offsetLeft - first.offsetLeft, behavior: reduce ? "auto" : "smooth" });
+    setActive(i);
+  };
+
   return (
     <section className="bg-blush">
       <div className="mx-auto flex max-w-[1200px] flex-col gap-[26px] px-0 pb-[52px] pt-14 md:gap-10 md:px-8 md:py-28">
-        <div className="flex max-w-[720px] flex-col gap-3 px-5 md:px-0">
+        <div className="flex max-w-[720px] flex-col gap-3 px-6 md:px-0">
           <span className="font-mono text-[12px] text-wine md:text-[14px]">Sound familiar?</span>
           <h2 className="m-0 font-head text-[32px] font-semibold leading-[1.1] tracking-[-0.025em] md:text-[44px]">
             <Title text={title} />
@@ -57,7 +67,7 @@ export function Familiar({ title, closing, cards }: { title: string; closing: st
         <div
           ref={rail}
           onScroll={onScroll}
-          className="rail flex scroll-px-5 snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 pt-1 md:grid md:snap-none md:gap-5 md:overflow-visible md:p-0 md:[grid-template-columns:repeat(auto-fit,minmax(240px,1fr))]"
+          className="rail flex scroll-px-6 snap-x snap-mandatory gap-3 overflow-x-auto px-6 pb-2 pt-1 md:grid md:snap-none md:gap-5 md:overflow-visible md:p-0 md:[grid-template-columns:repeat(auto-fit,minmax(240px,1fr))]"
         >
           {cards.map((c, i) => (
             <div key={c.title} className="pc-card">
@@ -76,13 +86,22 @@ export function Familiar({ title, closing, cards }: { title: string; closing: st
           ))}
         </div>
 
-        <div className="flex justify-center gap-1.5 md:hidden" aria-hidden="true">
+        <div className="flex justify-center md:hidden" role="group" aria-label="Choose a card">
           {cards.map((c, i) => (
-            <span key={c.title} className={`dot ${i === active ? "on" : ""}`} />
+            <button
+              key={c.title}
+              type="button"
+              className="dot-btn"
+              aria-label={`Show card ${i + 1} of ${cards.length}: ${c.title}`}
+              aria-current={i === active ? "true" : undefined}
+              onClick={() => goTo(i)}
+            >
+              <span className={`dot ${i === active ? "on" : ""}`} />
+            </button>
           ))}
         </div>
 
-        <p className="m-0 px-5 font-head text-[16px] font-medium md:px-0 md:text-[22px]">{closing}</p>
+        <p className="m-0 px-6 font-head text-[16px] font-medium md:px-0 md:text-[22px]">{closing}</p>
       </div>
     </section>
   );

@@ -23,7 +23,7 @@ export function Hero({ s }: { s: SiteSettings }) {
   return (
     <section
       id="top"
-      className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-x-14 gap-y-8 px-5 pt-9 pb-12 md:px-8 md:pt-24 md:pb-28"
+      className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-x-14 gap-y-8 px-6 pt-9 pb-12 md:px-8 md:pt-24 md:pb-28"
     >
       <div className="flex min-w-0 flex-[1.4_1_480px] flex-col gap-[22px] md:gap-7">
         <span className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 self-start font-mono text-[12px] text-ox md:-mb-3 md:gap-x-4 md:gap-y-2 md:text-[13px]">
@@ -41,7 +41,7 @@ export function Hero({ s }: { s: SiteSettings }) {
           ))}
         </span>
 
-        <h1 className="m-0 font-head text-[40px] font-semibold leading-[1.05] tracking-[-0.035em] md:text-[clamp(40px,4.4vw,60px)] md:leading-[1.06]">
+        <h1 className="m-0 font-head text-[clamp(34px,calc(9vw+6px),40px)] font-semibold leading-[1.05] tracking-[-0.035em] md:text-[clamp(40px,4.4vw,60px)] md:leading-[1.06]">
           {s.heroTitle} <span className="text-wine">{s.heroTitleAccent}</span>
         </h1>
         <p className="m-0 max-w-[560px] text-[17px] leading-[1.6] text-mute md:text-[20px]">{s.heroText}</p>
@@ -71,7 +71,7 @@ export function Hero({ s }: { s: SiteSettings }) {
         </div>
       </div>
 
-      <div className="pebble min-w-0 flex-[1_1_360px]">
+      <div className="pebble mx-auto w-full min-w-0 max-w-[520px] flex-[1_1_360px]">
         <div className="relative h-[420px] md:h-[520px]">
           <div
             className="absolute bottom-[50px] left-1.5 right-0 top-1.5 overflow-hidden bg-blush md:bottom-[60px] md:left-2.5 md:top-2.5"

@@ -18,7 +18,7 @@ const glyphs = [
 export function Steps({ title, steps }: { title: string; steps: Step[] }) {
   return (
     <section id="process" className="bg-ivory text-ox">
-      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-x-24 gap-y-12 px-5 py-14 md:px-8 md:py-28">
+      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-x-24 gap-y-12 px-6 py-14 md:px-8 md:py-28">
         <div className="flex max-w-[400px] flex-[1_1_320px] flex-col gap-5">
           <span className="font-mono text-[12px] tracking-[.04em] text-wine md:text-[14px]">Step by step</span>
           <h2 className="m-0 font-head text-[30px] font-semibold leading-[1.1] tracking-[-0.025em] md:text-[44px]">{title}</h2>

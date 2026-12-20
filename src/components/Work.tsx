@@ -66,7 +66,7 @@ export function Work({ items }: { items: WorkItem[] }) {
   if (!items.length) return null;
   return (
     <section id="work" className="bg-ivory">
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-10 px-5 py-14 md:px-8 md:py-28">
+      <div className="mx-auto flex max-w-[1200px] flex-col gap-10 px-6 py-14 md:px-8 md:py-28">
         <div className="flex flex-col gap-3">
           <span className="font-mono text-[12px] text-wine md:text-[14px]">Recent work</span>
           <h2 className="m-0 font-head text-[30px] font-semibold leading-[1.1] tracking-[-0.025em] md:text-[44px]">Places I&rsquo;ve made websites for.</h2>

@@ -5,7 +5,7 @@ const ring = "M166 8C252 5 326 80 324 170C322 256 250 326 160 323C76 320 6 252 9
 
 export function About({ s }: { s: SiteSettings }) {
   return (
-    <section id="about" className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-x-20 gap-y-8 px-5 pb-10 pt-14 md:gap-y-14 md:px-8 md:py-28">
+    <section id="about" className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-x-20 gap-y-8 px-6 pb-10 pt-14 md:gap-y-14 md:px-8 md:py-28">
       <div className="abp mx-auto">
         <div className="abp-in">
           <span className="abp-fill">

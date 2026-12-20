@@ -15,11 +15,11 @@ function Brand() {
       <span className="relative inline-flex items-center justify-center pt-1.5 pb-1">
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[55%] whitespace-nowrap font-head font-bold leading-none text-[#F1E2DC] tracking-[.02em] text-[19px] md:text-[46px]"
+          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[55%] whitespace-nowrap font-head font-bold leading-none text-[#F1E2DC] tracking-[.02em] text-[16px] min-[400px]:text-[19px] md:text-[34px] lg:text-[40px] xl:text-[46px]"
         >
           SALIL RAJKARNIKAR
         </span>
-        <span className="relative whitespace-nowrap font-script leading-[1.05] text-ox text-[25px] md:text-[54px]">
+        <span className="relative whitespace-nowrap font-script leading-[1.05] text-ox text-[21px] min-[400px]:text-[25px] md:text-[40px] lg:text-[46px] xl:text-[54px]">
           Salil Rajkarnikar
         </span>
       </span>
@@ -53,9 +53,9 @@ export function Header({ email, location }: { email: string; location: string })
       className="site-header bg-ivory/90 backdrop-blur-sm sticky top-0 z-40 text-ox"
       data-scrolled={scrolled && !open ? "" : undefined}
     >
-      <div className="mx-auto grid max-w-[1200px] grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 py-2.5 md:gap-4 md:px-8 md:py-[18px]">
-        {/* left: nav (desktop) / menu button (mobile) */}
-        <nav aria-label="Main" className="hidden items-center gap-0.5 md:flex justify-self-start">
+      <div className="mx-auto grid max-w-[1200px] grid-cols-[auto_1fr_auto] items-center gap-2 px-5 py-2.5 min-[400px]:px-6 md:grid-cols-[1fr_auto_1fr] md:gap-4 md:px-8 md:py-[18px]">
+        {/* left: nav (desktop) / menu button (mobile + tablet) */}
+        <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex justify-self-start">
           {links.map((l) => (
             <a key={l.href} href={l.href} className="px-3.5 py-3 font-nav text-[12px] font-semibold uppercase tracking-[.16em] no-underline hover:text-wine">
               {l.label}
@@ -68,7 +68,7 @@ export function Header({ email, location }: { email: string; location: string })
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen((v) => !v)}
-          className="inline-flex h-11 w-11 items-center justify-center justify-self-start rounded-xl border border-line bg-transparent md:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center justify-self-start rounded-xl border border-line bg-transparent lg:hidden"
         >
           {open ? (
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#35181F" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
@@ -83,11 +83,13 @@ export function Header({ email, location }: { email: string; location: string })
           )}
         </button>
 
-        <Brand />
+        <span className="justify-self-center">
+          <Brand />
+        </span>
 
         <span className="justify-self-end">
           <TalkButton
-            className="max-md:h-10 max-md:w-auto max-md:px-3.5 max-md:text-[13px]"
+            className="max-md:h-10 max-md:w-auto max-md:px-3 max-md:text-[12px] min-[400px]:max-md:px-3.5 min-[400px]:max-md:text-[13px]"
             arrowClassName="max-md:hidden"
           />
         </span>
@@ -97,7 +99,7 @@ export function Header({ email, location }: { email: string; location: string })
       <div
         id="mobile-menu"
         hidden={!open}
-        className="fixed inset-x-0 top-[61px] bottom-0 z-30 overflow-y-auto bg-ivory px-6 pb-10 pt-4 md:hidden"
+        className="fixed inset-x-0 top-[64px] bottom-0 z-30 overflow-y-auto bg-ivory px-6 pb-10 pt-4 md:top-[88px] md:px-8 lg:hidden"
       >
         <nav aria-label="Mobile">
           {links.map((l, i) => (

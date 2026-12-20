@@ -3,8 +3,8 @@ import { ContactForm } from "./ContactForm";
 
 export function Contact({ s }: { s: SiteSettings }) {
   return (
-    <section id="contact" className="mx-auto max-w-[1200px] px-3 py-6 md:px-8 md:py-24">
-      <div className="grid gap-12 rounded-[28px] bg-ox px-5 py-9 text-white md:p-[clamp(32px,5vw,72px)] md:[grid-template-columns:repeat(auto-fit,minmax(300px,1fr))]">
+    <section id="contact" className="mx-auto max-w-[1200px] px-4 py-6 sm:px-6 md:px-8 md:py-24">
+      <div className="grid gap-12 rounded-[28px] bg-ox px-6 py-9 text-white md:p-[clamp(32px,5vw,72px)] md:[grid-template-columns:repeat(auto-fit,minmax(300px,1fr))]">
         <div className="flex flex-col gap-[18px] md:gap-5">
           <span className="font-mono text-[12px] text-gold-light md:text-[14px]">{s.contactLabel}</span>
           <h2 className="m-0 font-head text-[30px] font-semibold leading-[1.1] tracking-[-0.025em] md:text-[clamp(34px,4.5vw,56px)] md:leading-[1.05] md:tracking-[-0.03em]">

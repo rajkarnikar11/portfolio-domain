@@ -12,7 +12,7 @@ const pins = [
 export function FixList({ title, intro, items, stats }: { title: string; intro: string; items: FixItem[]; stats: Stat[] }) {
   return (
     <section id="fix" className="bg-blush">
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-9 px-5 py-14 md:gap-12 md:px-8 md:py-28">
+      <div className="mx-auto flex max-w-[1200px] flex-col gap-9 px-6 py-14 md:gap-12 md:px-8 md:py-28">
         <div className="flex max-w-[1000px] flex-col gap-3.5">
           <span className="font-mono text-[12px] text-wine md:text-[14px]">The fix list</span>
           <h2 className="m-0 font-head text-[30px] font-semibold leading-[1.1] tracking-[-0.025em] md:text-[44px]">{title}</h2>

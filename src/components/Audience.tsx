@@ -157,7 +157,7 @@ export function Audience({ title, intro, tabs, email }: { title: string; intro: 
       const acc = accRefs.current[i];
       if (acc) acc.open = true;
       requestAnimationFrame(() => {
-        const mobile = !window.matchMedia("(min-width: 768px)").matches;
+        const mobile = !window.matchMedia("(min-width: 1024px)").matches;
         const target = mobile && acc ? acc : document.getElementById("who");
         target?.scrollIntoView({ block: "start" });
       });
@@ -178,15 +178,15 @@ export function Audience({ title, intro, tabs, email }: { title: string; intro: 
 
   return (
     <section id="who" className="bg-blush">
-      <div className="mx-auto max-w-[1200px] px-0 pb-14 pt-14 md:px-8 md:py-28">
-        <div className="flex flex-col gap-3 px-5 md:gap-3.5 md:px-0">
+      <div className="mx-auto max-w-[1200px] px-0 pb-14 pt-14 md:px-8 md:py-20 lg:py-28">
+        <div className="flex flex-col gap-3 px-6 md:gap-3.5 md:px-0">
           <span className="font-mono text-[12px] text-wine md:text-[14px]">Who it&rsquo;s for</span>
           <h2 className="m-0 font-head text-[30px] font-semibold leading-[1.1] tracking-[-0.025em] md:text-[44px]">{title}</h2>
           <p className="m-0 max-w-[560px] text-[16px] leading-[1.6] text-mute md:text-[18px]">{intro}</p>
         </div>
 
         {/* desktop tabs */}
-        <div className="hidden md:block">
+        <div className="hidden lg:block">
           <div role="tablist" aria-label="Types of business" className="mt-10 flex gap-9 border-b-[1.5px] border-line">
             {tabs.map((t, i) => (
               <button
@@ -247,7 +247,7 @@ export function Audience({ title, intro, tabs, email }: { title: string; intro: 
         </div>
 
         {/* mobile accordion */}
-        <div className="mt-[22px] px-5 md:hidden">
+        <div className="mt-[22px] px-6 md:mt-8 md:px-0 lg:hidden">
           {tabs.map((t, i) => (
             <details key={t.tabLabel} ref={(el) => { accRefs.current[i] = el; }} className="acc" name={`${uid}-acc`} open={i === 0}>
               <summary>
