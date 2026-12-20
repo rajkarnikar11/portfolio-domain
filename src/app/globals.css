@@ -103,6 +103,11 @@ body {
   animation: pRise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
+.pebble .hero-ph {
+  transform-origin: 50% 100%;
+  animation: pRise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
 .pebble .chip {
   position: absolute;
   z-index: 3;
@@ -161,6 +166,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
 
   .pebble .bust,
+  .pebble .hero-ph,
   .pebble .tag,
   .pebble .chip {
     animation: none;

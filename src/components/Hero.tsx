@@ -77,11 +77,12 @@ export function Hero({ s }: { s: SiteSettings }) {
             className="absolute bottom-[50px] left-1.5 right-0 top-1.5 overflow-hidden bg-blush md:bottom-[60px] md:left-2.5 md:top-2.5"
             style={{ borderRadius: "40% 60% 62% 38% / 58% 34% 66% 42%", transform: "rotate(-4deg)" }}
           >
-            <div
-              className="bust absolute -left-2.5 -right-10 bottom-6 h-[270px] bg-ox md:left-0 md:-right-[60px] md:bottom-[30px] md:h-[330px]"
-              role="img"
-              aria-label="Portrait of Salil Rajkarnikar"
-              style={{ transform: "rotate(4deg)" }}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={s.aboutPhotoUrl || "/salil-photo.png"}
+              alt="Portrait of Salil Rajkarnikar"
+              className="hero-ph absolute bottom-0 left-1/2 block h-[350px] w-auto max-w-none md:h-[440px]"
+              style={{ transform: "translateX(-50%) rotate(4deg)" }}
             />
           </div>
           <div
