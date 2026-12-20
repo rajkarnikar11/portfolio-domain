@@ -29,6 +29,14 @@ function Brand() {
 
 export function Header({ email, location }: { email: string; location: string }) {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -41,7 +49,14 @@ export function Header({ email, location }: { email: string; location: string })
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#EDE1DB] bg-ivory text-ox">
+    <header
+      className={`sticky top-0 z-40 border-b text-ox transition-[background-color,border-color] duration-300 ${open
+        ? "border-transparent bg-ivory"
+        : scrolled
+          ? "border-[#EDE1DB]/40 bg-ivory/90 backdrop-blur-xs"
+          : "border-transparent bg-ivory"
+        }`}
+    >
       <div className="mx-auto grid max-w-[1200px] grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 py-2.5 md:gap-4 md:px-8 md:py-[18px]">
         {/* left: nav (desktop) / menu button (mobile) */}
         <nav aria-label="Main" className="hidden items-center gap-0.5 md:flex justify-self-start">
