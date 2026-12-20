@@ -2,14 +2,14 @@ import type { SiteSettings } from "@/lib/types";
 import { TalkButton } from "./TalkButton";
 
 const chips = [
-  { label: "Cafés", path: <><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z" fill="#35181F" /><path d="M17 10h2a2 2 0 0 1 0 4h-2" /><path d="M8 3v2M12 3v2" /></> },
-  { label: "Bars", path: <><path d="M5 4h14l-7 8z" fill="#35181F" /><path d="M12 12v8M8 20h8" /></> },
-  { label: "Shops", path: <><path d="M5 8h14l-1 12H6z" fill="#35181F" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></> },
+  { label: "Cafés", path: <><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z" fill="currentColor" /><path d="M17 10h2a2 2 0 0 1 0 4h-2" /><path d="M8 3v2M12 3v2" /></> },
+  { label: "Bars", path: <><path d="M5 4h14l-7 8z" fill="currentColor" /><path d="M12 12v8M8 20h8" /></> },
+  { label: "Shops", path: <><path d="M5 8h14l-1 12H6z" fill="currentColor" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></> },
   {
     label: "Studios",
     path: (
       <>
-        <path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.4-4-8-9-8z" fill="#35181F" />
+        <path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.4-4-8-9-8z" fill="currentColor" />
         <circle cx="8" cy="10" r="1.3" fill="#FAF6F1" stroke="none" />
         <circle cx="12" cy="7" r="1.3" fill="#FAF6F1" stroke="none" />
         <circle cx="16" cy="10" r="1.3" fill="#FAF6F1" stroke="none" />
@@ -27,8 +27,8 @@ export function Hero({ s }: { s: SiteSettings }) {
       <div className="flex min-w-0 flex-[1.4_1_480px] flex-col gap-[22px] md:gap-7">
         <span className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 self-start font-mono text-[12px] text-ox md:-mb-3 md:gap-x-4 md:gap-y-2 md:text-[13px]">
           {chips.map((c) => (
-            <span key={c.label} className="inline-flex items-center gap-1.5">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#35181F" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <span key={c.label} className="hchip inline-flex items-center gap-1.5">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 {c.path}
               </svg>
               {c.label}

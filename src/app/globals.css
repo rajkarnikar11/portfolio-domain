@@ -324,3 +324,16 @@ body {
   .talk-btn:focus-visible .tb-head { animation: tbDraw 0.35s ease-out 1.25s both; }
 }
 @keyframes tbDraw { from { stroke-dashoffset: 1.02; } to { stroke-dashoffset: 0; } }
+
+/* Hero chips: icon and label "switch on" in wine like a light bulb on hover */
+.hchip { cursor: pointer; transition: color 0.2s ease, filter 0.3s ease; }
+.hchip:hover { color: #8c2b42; filter: drop-shadow(0 0 4px rgba(140, 43, 66, 0.5)) drop-shadow(0 0 10px rgba(140, 43, 66, 0.25)); }
+@media (prefers-reduced-motion: no-preference) {
+  .hchip:hover { animation: chipBulb 0.45s steps(1, end) both; }
+}
+@keyframes chipBulb {
+  0% { color: #35181f; filter: none; }
+  20% { color: #8c2b42; filter: drop-shadow(0 0 4px rgba(140, 43, 66, 0.5)); }
+  35% { color: #35181f; filter: none; }
+  55%, 100% { color: #8c2b42; filter: drop-shadow(0 0 4px rgba(140, 43, 66, 0.5)) drop-shadow(0 0 10px rgba(140, 43, 66, 0.25)); }
+}

@@ -12,8 +12,8 @@ type Props = {
 
 /**
  * Gold "Let's talk" pill (190×52). On hover/focus-visible a wine marker
- * scribble (fixed size, centred) draws behind the label and arrow, then a white hand-drawn arrow (with a
- * looped tail) draws on top. Animation lives in globals.css (.talk-btn).
+ * scribble (fixed size, centred) draws behind the label and arrow, then a white hand-drawn
+ * wobbly arrow draws on top. Animation lives in globals.css (.talk-btn).
  */
 export function TalkButton({
   href = "#contact",
@@ -50,9 +50,9 @@ export function TalkButton({
 
       <svg
         className={`tb-arrow pointer-events-none relative shrink-0 ${arrowClassName}`}
-        width="50"
+        width="38"
         height="22"
-        viewBox="0 0 50 22"
+        viewBox="0 0 38 22"
         fill="none"
         stroke="#fff"
         strokeWidth={2.4}
@@ -63,9 +63,9 @@ export function TalkButton({
         <path
           className="tb-shaft"
           pathLength={1}
-          d="M2 16C5 16 8 14 9 11.5C10 8.5 6 8 5.8 11C5.6 14.5 11 15 16 13.4C26 10.6 37 10.2 46.5 10.5"
+          d="M2 12C6 9 9 9 13 11.5C17 14 21 13.5 25 11.5C28 10.2 31.5 10.2 35 10.5"
         />
-        <path className="tb-head" pathLength={1} d="M40 4.5C42.5 6.6 44.6 8.6 47 10.5C44.6 12.3 42.6 14 40.2 16.5" />
+        <path className="tb-head" pathLength={1} d="M28.5 4.5C31 6.6 33.1 8.6 35.5 10.5C33.1 12.3 31.1 14 28.7 16.5" />
       </svg>
     </a>
   );
