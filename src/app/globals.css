@@ -1223,18 +1223,38 @@ body {
   }
 }
 
+#faq .log {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  height: 420px;
+  padding: 12px 2px 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #e4d4ce transparent;
+  mask-image: linear-gradient(to bottom, transparent 0, #000 16px, #000 calc(100% - 28px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16px, #000 calc(100% - 28px), transparent 100%);
+}
+
+#faq .log:focus-visible {
+  outline: 2px solid #8c2b42;
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+@media (min-width: 768px) {
+  #faq .log {
+    height: 460px;
+    gap: 32px;
+  }
+}
+
 #faq .qp {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  animation: faqIn 0.35s ease both;
-}
-
-@keyframes faqIn {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
 }
 
 #faq .chips {
@@ -1309,10 +1329,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #faq .qp {
-    animation: none;
-  }
-
   #faq .chips button {
     transition: none;
   }

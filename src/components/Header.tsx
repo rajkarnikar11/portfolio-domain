@@ -50,10 +50,10 @@ export function Header({ email, location }: { email: string; location: string })
 
   return (
     <header
-      className={`sticky top-0 z-40 border-b text-ox transition-[background-color,border-color] duration-300 ${open
+      className={`sticky top-0 z-40  text-ox transition-[background-color,border-color] duration-300 ${open
         ? "border-transparent bg-ivory"
         : scrolled
-          ? "border-[#EDE1DB]/40 bg-ivory/90 backdrop-blur-xs"
+          ? "border-[#EDE1DB]/40 bg-ivory/95 backdrop-blur-xs"
           : "border-transparent bg-ivory"
         }`}
     >

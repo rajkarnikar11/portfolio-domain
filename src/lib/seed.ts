@@ -44,7 +44,7 @@ export const seed: SiteContent = {
       { value: "0", label: "PDFs to download" },
     ],
     stepsTitle: "From first chat to launch in four steps.",
-    contactLabel: "Get a free quote",
+    contactLabel: "Let's talk",
     contactTitle: "Let's give your website some flavour.",
     contactText:
       "Tell me a little about your business and what you need. I'll get back to you soon.",
