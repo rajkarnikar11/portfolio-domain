@@ -1738,6 +1738,10 @@ body {
   /* -webkit-text-stroke: 1.2px #8c2b42; */
 }
 
+.ab-knock {
+  display: none;
+}
+
 .ab-values {
   position: relative;
   z-index: 2;
@@ -1859,6 +1863,29 @@ body {
     translate: none;
     font-size: 14cqw;
     @apply text-ivory
+  }
+
+  /* Same box as the photo (centred at 50.6cqw, 30cqw wide, bottom-anchored), masked by its alpha */
+  .ab-knock {
+    display: block;
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    bottom: 0;
+    left: 35.6cqw;
+    width: 30cqw;
+    overflow: hidden;
+    pointer-events: none;
+    mask-size: 100% auto;
+    mask-position: center bottom;
+    mask-repeat: no-repeat;
+  }
+
+  /* Re-anchored to the stage (its right edge is 34.4cqw past this box), hollow with a thin ivory line */
+  .ab-knock .ab-outline {
+    right: -34.2cqw;
+    color: transparent;
+    -webkit-text-stroke: max(1px, 0.1cqw) #faf6f1;
   }
 
   .ab-values {

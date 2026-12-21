@@ -32,7 +32,12 @@ export function About({ s }: { s: SiteSettings }) {
 
           <div className="ab-photo">
             <img src={photo} alt={`Portrait of ${name}`} width={760} height={950} loading="lazy" />
-            <span className="ab-outline" aria-hidden="true">{SURNAME}</span>          </div>
+            <span className="ab-outline" aria-hidden="true">{SURNAME}</span>
+            {/* Outline-only copy in front of the photo, masked to the cutout: letters become hollow where they cross the portrait */}
+            <span className="ab-knock" aria-hidden="true" style={{ maskImage: `url(${photo})`, WebkitMaskImage: `url(${photo})` }}>
+              <span className="ab-outline">{SURNAME}</span>
+            </span>
+          </div>
 
           <div className="ab-values">
             <h3 className="ab-h3">{s.aboutValuesTitle}</h3>
