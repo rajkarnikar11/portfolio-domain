@@ -7,6 +7,18 @@ function splitHeading(heading: string) {
   return { greeting: words.join(" "), name };
 }
 
+/* Text after a colon is picked out in wine, e.g. "...small businesses: [sites that look good...]" */
+function highlightAfterColon(text: string) {
+  const i = text.indexOf(": ");
+  if (i === -1) return text;
+  return (
+    <>
+      {text.slice(0, i + 2)}
+      <span className="text-wine">{text.slice(i + 2)}</span>
+    </>
+  );
+}
+
 const SURNAME = "Rajkarnikar";
 
 export function About({ s }: { s: SiteSettings }) {
@@ -26,7 +38,7 @@ export function About({ s }: { s: SiteSettings }) {
             </h2>
             <p className="ab-lead">{s.aboutLead}</p>
             {s.aboutParagraphs.map((p) => (
-              <p key={p} className="ab-p">{p}</p>
+              <p key={p} className="ab-p">{highlightAfterColon(p)}</p>
             ))}
           </div>
 

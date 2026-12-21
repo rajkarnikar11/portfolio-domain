@@ -18,7 +18,7 @@ export const seed: SiteContent = {
       "A web developer in Kathmandu, working with businesses around the world.",
     aboutParagraphs: [
       "I've spent six years working in large-scale web development.",
-      "Now I bring that same care to small businesses: sites that look good, work fast and are easy to look after.",
+      "Now I bring that same care to small businesses: Sites that look good, work fast and are easy to look after.",
     ],
     aboutValuesTitle: "Big-product standards, small-business friendly",
     aboutValues: [
@@ -28,7 +28,7 @@ export const seed: SiteContent = {
       { title: "Built to last", text: "Clean, reliable and simple to hand over." },
     ],
     yearsLine: "Building products for large international teams",
-    nowLine: "Doing my own thing: that same craft, for independent businesses",
+    nowLine: "Doing my own thing: That same craft, for independent businesses",
     familiarTitle: "Great place.|Shame about the website",
     familiarClosing: "Sound like you? That's exactly what I fix.",
     servicesTitle: "Everything your business needs online, in one place.",

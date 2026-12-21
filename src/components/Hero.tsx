@@ -105,7 +105,13 @@ export function Hero({ s }: { s: SiteSettings }) {
               <path d="M2 12C6 9 9 9 13 11.5C17 14 21 13.5 25 11.5C28 10.2 31.5 10.2 35 10.5" />
               <path d="M28.5 4.5C31 6.6 33.1 8.6 35.5 10.5C33.1 12.3 31.1 14 28.7 16.5" />
             </svg>
-            <span>international</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8C2B42" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0">
+              <rect x="4" y="5" width="16" height="11" rx="1.5" />
+              <path d="M2 19h20" />
+              <path d="M10 8.5 8 10.5l2 2" />
+              <path d="M14 8.5l2 2-2 2" />
+            </svg>
+            <span>International</span>
           </span>
         </div>
       </div>
