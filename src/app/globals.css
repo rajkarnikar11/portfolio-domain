@@ -1730,16 +1730,29 @@ body {
 
 .ab-outline {
   position: absolute;
+  z-index: 0;
   left: 50%;
   bottom: 0.32em;
   translate: -50% 0;
   font-size: 18.5cqw;
-  color: transparent;
-  /* -webkit-text-stroke: 1.2px #8c2b42; */
+  color: #faf6f1;
 }
 
+/* Hollow copy in front of the photo, masked to the cutout (same box as the image: 66cqw wide, bottom-centred) */
 .ab-knock {
-  display: none;
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  mask-size: 66cqw auto;
+  mask-position: center bottom;
+  mask-repeat: no-repeat;
+}
+
+.ab-knock .ab-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px #faf6f1;
 }
 
 .ab-values {
@@ -1867,15 +1880,11 @@ body {
 
   /* Same box as the photo (centred at 50.6cqw, 30cqw wide, bottom-anchored), masked by its alpha */
   .ab-knock {
-    display: block;
-    position: absolute;
-    z-index: 2;
     top: 0;
     bottom: 0;
     left: 35.6cqw;
+    right: auto;
     width: 30cqw;
-    overflow: hidden;
-    pointer-events: none;
     mask-size: 100% auto;
     mask-position: center bottom;
     mask-repeat: no-repeat;
