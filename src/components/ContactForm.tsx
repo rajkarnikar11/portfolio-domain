@@ -61,7 +61,7 @@ export function ContactForm({ email }: { email: string }) {
       </label>
       <label className="flex flex-col gap-1.5 text-[14px]">
         Type of business
-        <select name="type" className={`${field} bg-[#4A2A31]`} defaultValue="Café or coffee shop">
+        <select name="type" className={`${field} bg-[#4A2A31] [&>option]:bg-[#4A2A31] [&>option]:text-white`} defaultValue="Café or coffee shop">
           <option>Café or coffee shop</option>
           <option>Bar or restaurant</option>
           <option>Shop</option>
