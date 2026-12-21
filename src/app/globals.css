@@ -1738,10 +1738,6 @@ body {
   /* -webkit-text-stroke: 1.2px #8c2b42; */
 }
 
-.ab-knock {
-  display: none;
-}
-
 .ab-values {
   position: relative;
   z-index: 2;
@@ -1854,37 +1850,15 @@ body {
     width: 30cqw;
   }
 
+  /* Behind the photo (img is z-index 1), so the cutout hides the letters where they cross it */
   .ab-outline {
-    z-index: 2;
+    z-index: 0;
     left: auto;
     right: 0.2cqw;
     bottom: -2.6cqw;
     translate: none;
     font-size: 14cqw;
     @apply text-ivory
-  }
-
-  /* Same box as the photo (centred at 50.6cqw, 30cqw wide, bottom-anchored), masked by its alpha */
-  .ab-knock {
-    display: block;
-    position: absolute;
-    z-index: 3;
-    top: 0;
-    bottom: 0;
-    left: 35.6cqw;
-    width: 30cqw;
-    overflow: hidden;
-    pointer-events: none;
-    mask-size: 100% auto;
-    mask-position: center bottom;
-    mask-repeat: no-repeat;
-  }
-
-  /* Re-anchor to the stage: stage right edge is 34.4cqw past this box's right edge */
-  .ab-knock .ab-outline {
-    right: -34.2cqw;
-    -webkit-text-stroke-color: #faf6f1;
-    @apply text-ox
   }
 
   .ab-values {

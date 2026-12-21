@@ -16,7 +16,7 @@ export function About({ s }: { s: SiteSettings }) {
     <section id="about" className="mx-auto max-w-[1200px] px-6 pb-10 pt-14 md:px-8 md:py-28">
       <div className="ab-wrap">
         <div className="ab-stage">
-          <span className="ab-ghost" aria-hidden="true">{SURNAME}</span>
+          {/* <span className="ab-ghost" aria-hidden="true">{SURNAME}</span> */}
 
           <div className="ab-intro">
             <span className="ab-label font-mono">What I&rsquo;m about</span>
@@ -32,12 +32,7 @@ export function About({ s }: { s: SiteSettings }) {
 
           <div className="ab-photo">
             <img src={photo} alt={`Portrait of ${name}`} width={760} height={950} loading="lazy" />
-            <span className="ab-outline" aria-hidden="true">{SURNAME}</span>
-            {/* Ivory copy of the surname, masked to the cutout so only the letters over the portrait turn ivory (desktop) */}
-            <span className="ab-knock" aria-hidden="true" style={{ maskImage: `url(${photo})`, WebkitMaskImage: `url(${photo})` }}>
-              <span className="ab-outline">{SURNAME}</span>
-            </span>
-          </div>
+            <span className="ab-outline" aria-hidden="true">{SURNAME}</span>          </div>
 
           <div className="ab-values">
             <h3 className="ab-h3">{s.aboutValuesTitle}</h3>
