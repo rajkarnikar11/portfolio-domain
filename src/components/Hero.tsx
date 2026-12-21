@@ -1,5 +1,6 @@
 import type { Mockup, SiteSettings } from "@/lib/types";
 import { TalkButton } from "./TalkButton";
+import { yearsOfExperience } from "@/lib/experience";
 
 const chips: { label: string; mockup: Mockup; path: React.ReactNode }[] = [
   { label: "Cafés", mockup: "cafe", path: <><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z" fill="currentColor" /><path d="M17 10h2a2 2 0 0 1 0 4h-2" /><path d="M8 3v2M12 3v2" /></> },
@@ -57,7 +58,7 @@ export function Hero({ s }: { s: SiteSettings }) {
               <span className="min-h-7 w-[3px] flex-1 bg-wine" aria-hidden="true" />
             </div>
             <div className="pb-3.5">
-              <span className="font-mono text-[11px] text-wine md:text-[12px]">6 YEARS</span>
+              <span className="font-mono text-[11px] text-wine md:text-[12px]">{yearsOfExperience()} YEARS</span>
               <p className="mt-0.5 mb-0 text-[14px] leading-normal text-mute md:text-[15px]">{s.yearsLine}</p>
             </div>
           </div>

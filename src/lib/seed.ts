@@ -1,4 +1,5 @@
 import type { SiteContent } from "./types";
+import { yearsOfExperienceWord } from "./experience";
 
 /**
  * Static site content. Edit text here for every section except Services and
@@ -17,7 +18,7 @@ export const seed: SiteContent = {
     aboutLead:
       "A web developer in Kathmandu, working with businesses around the world.",
     aboutParagraphs: [
-      "I've spent six years working in large-scale web development.",
+      `I've spent ${yearsOfExperienceWord()} years working in large-scale web development.`,
       "Now I bring that same care to small businesses: Sites that look good, work fast and are easy to look after.",
     ],
     aboutValuesTitle: "Big-product standards, small-business friendly",
