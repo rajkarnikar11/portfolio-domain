@@ -1,25 +1,55 @@
 import type { SiteSettings } from "@/lib/types";
 
+/* "Hi, I'm Salil." -> greeting "Hi, I'm", name "Salil" */
+function splitHeading(heading: string) {
+  const words = heading.trim().split(/\s+/);
+  const name = (words.pop() ?? "").replace(/[.!,]+$/, "");
+  return { greeting: words.join(" "), name };
+}
+
+const SURNAME = "Rajkarnikar";
+
 export function About({ s }: { s: SiteSettings }) {
+  const { greeting, name } = splitHeading(s.aboutHeading);
+  const photo = s.aboutPhotoUrl || "/salil-photo.png";
   return (
-    <section id="about" className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-x-20 gap-y-8 px-6 pb-10 pt-14 md:gap-y-14 md:px-8 md:py-28">
-      <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-5">
-        <span className="font-mono text-[12px] text-wine md:text-[14px]">What I&rsquo;m about</span>
-        <h2 className="m-0 font-head text-[32px] font-semibold leading-[1.1] tracking-[-0.025em] md:text-[44px]">{s.aboutHeading}</h2>
-        <div className="flex max-w-[620px] flex-col gap-3.5">
-          <p className="m-0 font-head text-[20px] font-medium leading-[1.4] text-ox md:text-[22px]">{s.aboutLead}</p>
-          {s.aboutParagraphs.map((p) => (
-            <p key={p} className="m-0 text-[16px] leading-[1.65] text-body">{p}</p>
-          ))}
-        </div>
-        <h3 className="mb-0 mt-4 font-head text-[20px] font-semibold md:text-[22px]">{s.aboutValuesTitle}</h3>
-        <div className="grid grid-cols-2 gap-3 md:[grid-template-columns:repeat(auto-fit,minmax(160px,1fr))]">
-          {s.aboutValues.map((v) => (
-            <div key={v.title} className="flex flex-col gap-2 rounded-2xl bg-blush p-[18px] md:p-[22px]">
-              <span className="font-head text-[18px] font-semibold">{v.title}</span>
-              <span className="text-[14px] leading-[1.55] text-mute">{v.text}</span>
+    <section id="about" className="mx-auto max-w-[1200px] px-6 pb-10 pt-14 md:px-8 md:py-28">
+      <div className="ab-wrap">
+        <div className="ab-stage">
+          <span className="ab-ghost" aria-hidden="true">{SURNAME}</span>
+
+          <div className="ab-intro">
+            <span className="ab-label font-mono">What I&rsquo;m about</span>
+            <h2 className="ab-h2">
+              <span className="ab-hi">{greeting}</span>{" "}
+              <span className="ab-name">{name}</span>
+            </h2>
+            <p className="ab-lead">{s.aboutLead}</p>
+            {s.aboutParagraphs.map((p) => (
+              <p key={p} className="ab-p">{p}</p>
+            ))}
+          </div>
+
+          <div className="ab-photo">
+            <img src={photo} alt={`Portrait of ${name}`} width={760} height={950} loading="lazy" />
+            <span className="ab-outline" aria-hidden="true">{SURNAME}</span>
+            {/* Ivory copy of the surname, masked to the cutout so only the letters over the portrait turn ivory (desktop) */}
+            <span className="ab-knock" aria-hidden="true" style={{ maskImage: `url(${photo})`, WebkitMaskImage: `url(${photo})` }}>
+              <span className="ab-outline">{SURNAME}</span>
+            </span>
+          </div>
+
+          <div className="ab-values">
+            <h3 className="ab-h3">{s.aboutValuesTitle}</h3>
+            <div className="ab-grid">
+              {s.aboutValues.map((v) => (
+                <div key={v.title} className="ab-card">
+                  <span className="ab-card-t">{v.title}</span>
+                  <span className="ab-card-d">{v.text}</span>
+                </div>
+              ))}
             </div>
-          ))}
+          </div>
         </div>
       </div>
     </section>

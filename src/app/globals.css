@@ -3,6 +3,7 @@
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/jetbrains-mono";
 @import "@fontsource-variable/montserrat";
+@import "@fontsource/anton";
 
 /*
   Priestacy is a free, personal-use font. Buy a commercial web licence from the
@@ -29,6 +30,7 @@
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", monospace;
   --font-nav: "Montserrat Variable", Montserrat, sans-serif;
   --font-script: "Priestacy", cursive;
+  --font-display: "Anton", Impact, sans-serif;
 }
 
 html {
@@ -1439,7 +1441,7 @@ body {
   height: 16px;
 }
 
-.hb > span {
+.hb>span {
   position: absolute;
   left: 0;
   height: 2px;
@@ -1449,20 +1451,40 @@ body {
   transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.2s ease, width 0.35s ease;
 }
 
-.hb > span:nth-child(1) { top: 0; }
-.hb > span:nth-child(2) { top: 7px; }
-.hb > span:nth-child(3) { top: 14px; width: 12px; }
+.hb>span:nth-child(1) {
+  top: 0;
+}
 
-.hb[data-open] > span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.hb[data-open] > span:nth-child(2) { opacity: 0; transform: scaleX(0); }
-.hb[data-open] > span:nth-child(3) { width: 18px; transform: translateY(-7px) rotate(-45deg); }
+.hb>span:nth-child(2) {
+  top: 7px;
+}
+
+.hb>span:nth-child(3) {
+  top: 14px;
+  width: 12px;
+}
+
+.hb[data-open]>span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.hb[data-open]>span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.hb[data-open]>span:nth-child(3) {
+  width: 18px;
+  transform: translateY(-7px) rotate(-45deg);
+}
 
 @media (prefers-reduced-motion: reduce) {
+
   .mm-panel,
   .mm-panel[data-open],
   .mm-item,
   .mm-panel[data-open] .mm-item,
-  .hb > span {
+  .hb>span {
     transition: none;
   }
 }
@@ -1605,5 +1627,298 @@ body {
 @media (min-width: 48rem) {
   .site-header::after {
     height: 40px;
+  }
+}
+
+/* ---------- What I'm about ---------- */
+/* Mobile first: a stacked card. From 64rem it becomes a 16:9 stage, everything sized in cqw of the stage. */
+.ab-wrap {
+  container-type: inline-size;
+}
+
+.ab-stage {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  background: #f3e8e3;
+  color: #35181f;
+}
+
+.ab-ghost,
+.ab-outline {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.ab-ghost {
+  display: none;
+  color: rgba(140, 43, 66, 0.08);
+}
+
+.ab-intro {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 22px 0;
+}
+
+.ab-label {
+  font-size: 12px;
+  color: #8c2b42;
+}
+
+.ab-h2 {
+  margin: 14px 0 0;
+  font-weight: inherit;
+}
+
+.ab-hi {
+  display: block;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 9cqw;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.ab-name {
+  display: block;
+  margin-top: 0.06em;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 38cqw;
+  line-height: 0.92;
+  text-transform: uppercase;
+  color: #35181f;
+}
+
+.ab-lead {
+  margin: 22px 0 0;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.ab-p {
+  margin: 12px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #5e4a4e;
+}
+
+.ab-photo {
+  position: relative;
+  margin-top: 24px;
+  display: flex;
+  justify-content: center;
+}
+
+.ab-photo img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 66cqw;
+  height: auto;
+}
+
+.ab-outline {
+  position: absolute;
+  left: 50%;
+  bottom: 0.32em;
+  translate: -50% 0;
+  font-size: 18.5cqw;
+  color: transparent;
+  /* -webkit-text-stroke: 1.2px #8c2b42; */
+}
+
+.ab-knock {
+  display: none;
+}
+
+.ab-values {
+  position: relative;
+  z-index: 2;
+  padding: 26px 22px 24px;
+  border-top: 1px solid #eadbd4;
+}
+
+.ab-h3 {
+  margin: 0 0 16px;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.ab-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.ab-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  border: 1px solid #eadbd4;
+  border-radius: 14px;
+  background: #faf6f1;
+}
+
+.ab-card-t {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.2;
+}
+
+.ab-card-d {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #5e4a4e;
+}
+
+@media (min-width: 64rem) {
+  .ab-stage {
+    display: block;
+    aspect-ratio: 16 / 9;
+  }
+
+  .ab-ghost {
+    display: block;
+    position: absolute;
+    top: 2cqw;
+    right: -1.4cqw;
+    font-size: 19cqw;
+  }
+
+  .ab-intro {
+    position: absolute;
+    z-index: 2;
+    top: 2.4cqw;
+    left: 3.6cqw;
+    width: 34cqw;
+    padding: 0;
+  }
+
+  .ab-label {
+    font-size: 1.3cqw;
+  }
+
+  .ab-h2 {
+    margin-top: 1.4cqw;
+  }
+
+  .ab-hi {
+    font-size: 3cqw;
+  }
+
+  .ab-name {
+    margin-top: 0.02em;
+    font-size: 16.8cqw;
+    line-height: 0.88;
+  }
+
+  .ab-lead {
+    max-width: 26.5cqw;
+    margin-top: 2.6cqw;
+    font-size: 2.05cqw;
+    line-height: 1.27;
+  }
+
+  .ab-p {
+    max-width: 28.5cqw;
+    margin-top: 1cqw;
+    font-size: 1.4cqw;
+  }
+
+  .ab-photo {
+    position: static;
+    margin: 0;
+  }
+
+  .ab-photo img {
+    position: absolute;
+    bottom: 0;
+    left: 50.6%;
+    translate: -50% 0;
+    width: 30cqw;
+  }
+
+  .ab-outline {
+    z-index: 2;
+    left: auto;
+    right: 0.2cqw;
+    bottom: -2.6cqw;
+    translate: none;
+    font-size: 14cqw;
+    @apply text-ivory
+  }
+
+  /* Same box as the photo (centred at 50.6cqw, 30cqw wide, bottom-anchored), masked by its alpha */
+  .ab-knock {
+    display: block;
+    position: absolute;
+    z-index: 3;
+    top: 0;
+    bottom: 0;
+    left: 35.6cqw;
+    width: 30cqw;
+    overflow: hidden;
+    pointer-events: none;
+    mask-size: 100% auto;
+    mask-position: center bottom;
+    mask-repeat: no-repeat;
+  }
+
+  /* Re-anchor to the stage: stage right edge is 34.4cqw past this box's right edge */
+  .ab-knock .ab-outline {
+    right: -34.2cqw;
+    -webkit-text-stroke-color: #faf6f1;
+    @apply text-ox
+  }
+
+  .ab-values {
+    position: absolute;
+    top: 7.6cqw;
+    left: 66.6cqw;
+    width: 30cqw;
+    padding: 0;
+    border: 0;
+  }
+
+  .ab-h3 {
+    max-width: 28.5cqw;
+    margin-bottom: 3.5cqw;
+    font-size: 1.95cqw;
+  }
+
+  .ab-grid {
+    grid-template-columns: repeat(2, 14.4cqw);
+    gap: 1.1cqw;
+  }
+
+  .ab-card {
+    min-height: 13.3cqw;
+    gap: 0.9cqw;
+    padding: 1.6cqw 1.7cqw;
+    border-radius: 1.5cqw;
+  }
+
+  .ab-card-t {
+    font-size: 1.75cqw;
+  }
+
+  .ab-card-d {
+    font-size: 1.25cqw;
   }
 }
