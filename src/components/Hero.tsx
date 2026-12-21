@@ -99,8 +99,13 @@ export function Hero({ s }: { s: SiteSettings }) {
               <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" />
               <circle cx="12" cy="10" r="2.5" />
             </svg>
-            <span className="md:hidden">{s.location} · international clients</span>
-            <span className="hidden md:inline">{s.location} · working with international clients</span>
+            <span>{s.location}</span>
+            {/* Same hand-drawn wobbly arrow as the "Let's talk" button, static and in wine */}
+            <svg width="38" height="22" viewBox="0 0 38 22" fill="none" stroke="#8C2B42" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" role="img" aria-label="to" className="shrink-0">
+              <path d="M2 12C6 9 9 9 13 11.5C17 14 21 13.5 25 11.5C28 10.2 31.5 10.2 35 10.5" />
+              <path d="M28.5 4.5C31 6.6 33.1 8.6 35.5 10.5C33.1 12.3 31.1 14 28.7 16.5" />
+            </svg>
+            <span>international</span>
           </span>
         </div>
       </div>

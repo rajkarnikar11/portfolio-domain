@@ -40,7 +40,14 @@ export function About({ s }: { s: SiteSettings }) {
           </div>
 
           <div className="ab-values">
-            <h3 className="ab-h3">{s.aboutValuesTitle}</h3>
+            <h3 className="ab-h3">
+              {s.aboutValuesTitle.split(/,\s*/).map((part, i, all) => (
+                <span key={i} className="block">
+                  {part}
+                  {i < all.length - 1 ? "," : ""}
+                </span>
+              ))}
+            </h3>
             <div className="ab-grid">
               {s.aboutValues.map((v) => (
                 <div key={v.title} className="ab-card">
