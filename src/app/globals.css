@@ -1661,6 +1661,27 @@ body {
   color: rgba(140, 43, 66, 0.08);
 }
 
+/* GSAP hooks. Surname/letters are the moved elements; these rules only make them transformable, no visual change. */
+.surname {
+  display: block;
+}
+
+/* Tight line-height would clip the tops of round/pointed capitals, so the mask gets 0.05em of headroom; the margin-top rules on .ab-name subtract it again. */
+.name-mask {
+  overflow: hidden;
+  padding-top: 0.05em;
+}
+
+.letter {
+  display: inline-block;
+}
+
+/* Photo + cutout mask. Mobile: a box shrink-wrapped around the image. Desktop (below): covers the stage, so children keep their stage-relative positions. */
+.portrait {
+  position: relative;
+  z-index: 1;
+}
+
 .ab-intro {
   display: flex;
   flex-direction: column;
@@ -1688,7 +1709,7 @@ body {
 
 .ab-name {
   display: block;
-  margin-top: 0.06em;
+  margin-top: calc(0.06em - 0.05em);
   font-family: var(--font-display);
   font-weight: 400;
   font-size: 38cqw;
@@ -1836,7 +1857,7 @@ body {
   }
 
   .ab-name {
-    margin-top: 0.02em;
+    margin-top: calc(0.02em - 0.05em);
     font-size: 16.8cqw;
     line-height: 0.88;
   }
@@ -1857,6 +1878,11 @@ body {
   .ab-photo {
     position: static;
     margin: 0;
+  }
+
+  .portrait {
+    position: absolute;
+    inset: 0;
   }
 
   .ab-photo img {
