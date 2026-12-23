@@ -59,7 +59,7 @@ export function Hero({ s }: { s: SiteSettings }) {
                 <path pathLength={1} d="M7 1.4C10.2 1.2 12.7 3.8 12.6 7C12.5 10.2 10 12.7 6.9 12.6C3.7 12.5 1.3 10 1.4 6.8C1.5 3.8 3.7 1.6 6.6 1.4C7.6 1.3 8.6 1.5 9.4 1.9" />
               </svg>
               <svg className="tl-line min-h-7 w-2.5 flex-1" viewBox="0 0 10 100" preserveAspectRatio="none" fill="none" stroke="#8C2B42" strokeWidth={2} strokeLinecap="round" aria-hidden="true">
-                <path vectorEffect="non-scaling-stroke" d="M5 0C6.6 24 3.4 52 5 76C5.4 88 5 94 5 100" />
+                <path pathLength={1} d="M5 0C6.6 24 3.4 52 5 76C5.4 88 5 94 5 100" />
               </svg>
             </div>
             <div className="pb-3.5">
