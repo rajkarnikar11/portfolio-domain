@@ -121,7 +121,17 @@ export function Faq({ items }: { items: FaqItem[] }) {
             </div>
           </div>
 
-          <p className="ask">Something else on your mind? <a href="#contact">Ask me directly →</a></p>
+          <p className="ask">Something else on your mind? <a href="#contact">
+              Ask me directly
+              <svg className="ul" viewBox="0 0 100 8" preserveAspectRatio="none" fill="none" stroke="#8C2B42" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path vectorEffect="non-scaling-stroke" d="M2 5.5C32 1.5 66 7 98 3" />
+              </svg>
+            </a>
+            <svg className="arr" width="1.7em" height="1em" viewBox="0 0 38 22" fill="none" stroke="#8C2B42" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M2 12C6 9 9 9 13 11.5C17 14 21 13.5 25 11.5C28 10.2 31.5 10.2 35 10.5" />
+              <path d="M28.5 4.5C31 6.6 33.1 8.6 35.5 10.5C33.1 12.3 31.1 14 28.7 16.5" />
+            </svg>
+          </p>
         </div>
       </div>
     </section>

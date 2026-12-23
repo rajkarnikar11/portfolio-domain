@@ -243,7 +243,16 @@ export function Audience({ title, intro, tabs, email }: { title: string; intro: 
           <div style={{ marginTop: 32 }}>
             <p style={{ margin: 0, fontSize: 17, color: "#35181F" }}>
               Not on the list? If you&rsquo;re independent and proud of it,{" "}
-              <a href="#contact" style={{ color: "#8C2B42", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 4 }}>let&rsquo;s talk →</a>
+              <a href="#contact" style={{ color: "#8C2B42", fontWeight: 600, textDecoration: "none", position: "relative", display: "inline-block", paddingBottom: 1 }}>
+                let&rsquo;s talk
+                <svg viewBox="0 0 100 8" preserveAspectRatio="none" fill="none" stroke="#8C2B42" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ position: "absolute", left: 0, bottom: -4, width: "100%", height: 7 }}>
+                  <path vectorEffect="non-scaling-stroke" d="M2 5.5C32 1.5 66 7 98 3" />
+                </svg>
+              </a>
+              <svg width="1.7em" height="1em" viewBox="0 0 38 22" fill="none" stroke="#8C2B42" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ display: "inline-block", verticalAlign: "-0.1em", marginLeft: 6 }}>
+                <path d="M2 12C6 9 9 9 13 11.5C17 14 21 13.5 25 11.5C28 10.2 31.5 10.2 35 10.5" />
+                <path d="M28.5 4.5C31 6.6 33.1 8.6 35.5 10.5C33.1 12.3 31.1 14 28.7 16.5" />
+              </svg>
             </p>
           </div>
         </div>

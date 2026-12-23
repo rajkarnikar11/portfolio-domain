@@ -1361,9 +1361,25 @@ body {
 }
 
 #faq .ask a {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 1px;
   color: #8c2b42;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration: none;
+}
+
+#faq .ask .ul {
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 7px;
+}
+
+#faq .ask .arr {
+  display: inline-block;
+  vertical-align: -0.1em;
+  margin-left: 6px;
 }
 
 @media (prefers-reduced-motion: reduce) {
