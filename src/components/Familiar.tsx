@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ProblemCard } from "@/lib/types";
 import { Icon } from "./Icon";
 
@@ -18,8 +18,17 @@ function Title({ text }: { text: string }) {
             {last ? (
               <>
                 {words.join(" ")}{words.length ? " " : ""}
-                <span className="squiggle">{final}</span>
-                <span className="sqdot" aria-hidden="true" />
+                <span className="whitespace-nowrap">
+                  <span className="squiggle">
+                    <span className="relative z-[1]">{final}</span>
+                    <span className="sq-wrap" aria-hidden="true">
+                      <svg className="sq-line" viewBox="0 -3 200 26" preserveAspectRatio="none" fill="none" stroke="#A8843F" strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round">
+                        <path pathLength={1} d="M3 8 C 50 10, 90 10, 120 8 C 150 6, 162 0, 150 0 C 136 0, 140 16, 160 16 C 174 16, 185 9, 191 1" />
+                      </svg>
+                    </span>
+                  </span>
+                  <span className="sqdot" aria-hidden="true" />
+                </span>
               </>
             ) : (
               line
@@ -34,6 +43,23 @@ function Title({ text }: { text: string }) {
 export function Familiar({ title, closing, cards }: { title: string; closing: string; cards: ProblemCard[] }) {
   const rail = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
+  const heading = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    const el = heading.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          el.classList.add("sq-go");
+          io.disconnect();
+        }
+      },
+      { threshold: 0.6 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   const onScroll = () => {
     const el = rail.current;
@@ -59,7 +85,7 @@ export function Familiar({ title, closing, cards }: { title: string; closing: st
       <div className="mx-auto flex max-w-[1200px] flex-col gap-[26px] px-0 pb-[52px] pt-14 md:gap-10 md:px-8 md:py-28">
         <div className="flex max-w-[720px] flex-col gap-3 px-6 md:px-0">
           <span className="font-mono text-[12px] text-wine md:text-[14px]">Sound familiar?</span>
-          <h2 className="m-0 font-head text-[32px] font-semibold leading-[1.1] tracking-[-0.025em] md:text-[44px]">
+          <h2 ref={heading} className="m-0 font-head text-[32px] font-semibold leading-[1.1] tracking-[-0.025em] md:text-[44px]">
             <Title text={title} />
           </h2>
         </div>
@@ -92,6 +118,7 @@ export function Familiar({ title, closing, cards }: { title: string; closing: st
               key={c.title}
               type="button"
               className="dot-btn"
+              data-track-label="Cards carousel dot"
               aria-label={`Show card ${i + 1} of ${cards.length}: ${c.title}`}
               aria-current={i === active ? "true" : undefined}
               onClick={() => goTo(i)}

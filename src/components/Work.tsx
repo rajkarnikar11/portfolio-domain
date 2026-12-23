@@ -43,16 +43,16 @@ function Card({ w }: { w: WorkItem }) {
         <div className="flex flex-wrap gap-2">
           {canPreview && (
             <>
-              <button type="button" onClick={() => setLive((v) => !v)} className="min-h-11 cursor-pointer rounded-full border border-ox bg-transparent px-4 text-[14px] font-semibold text-ox">
+              <button type="button" data-track-event="work-live-toggle" data-track-label={w.title} onClick={() => setLive((v) => !v)} className="min-h-11 cursor-pointer rounded-full border border-ox bg-transparent px-4 text-[14px] font-semibold text-ox">
                 {live ? "Show screenshot" : "Try it live"}
               </button>
-              <button type="button" onClick={() => setMobile((v) => !v)} className="min-h-11 cursor-pointer rounded-full border border-line bg-white px-4 text-[14px] font-semibold text-ox">
+              <button type="button" data-track-event="work-device-toggle" data-track-label={w.title} onClick={() => setMobile((v) => !v)} className="min-h-11 cursor-pointer rounded-full border border-line bg-white px-4 text-[14px] font-semibold text-ox">
                 {mobile ? "Desktop" : "Phone"}
               </button>
             </>
           )}
           {w.url && (
-            <a href={w.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-full bg-gold px-5 text-[14px] font-semibold text-white no-underline">
+            <a href={w.url} data-track-event="work-visit-site" data-track-label={w.title} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-full bg-gold px-5 text-[14px] font-semibold text-white no-underline">
               Visit site ↗
             </a>
           )}
