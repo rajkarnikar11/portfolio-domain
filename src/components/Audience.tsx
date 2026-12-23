@@ -279,7 +279,16 @@ export function Audience({ title, intro, tabs, email }: { title: string; intro: 
           ))}
           <p className="mb-0 mt-6 text-[16px] text-ox">
             Not on the list? If you&rsquo;re independent and proud of it,{" "}
-            <a href="#contact" className="font-semibold text-wine underline underline-offset-4">let&rsquo;s talk →</a>
+            <a href="#contact" className="relative inline-block pb-px font-semibold text-wine no-underline">
+              let&rsquo;s talk
+              <svg className="absolute -bottom-1 left-0 h-[7px] w-full" viewBox="0 0 100 8" preserveAspectRatio="none" fill="none" stroke="#8C2B42" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path vectorEffect="non-scaling-stroke" d="M2 5.5C32 1.5 66 7 98 3" />
+              </svg>
+            </a>
+            <svg width="1.7em" height="1em" viewBox="0 0 38 22" fill="none" stroke="#8C2B42" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="ml-1.5 inline-block align-[-0.1em]">
+              <path d="M2 12C6 9 9 9 13 11.5C17 14 21 13.5 25 11.5C28 10.2 31.5 10.2 35 10.5" />
+              <path d="M28.5 4.5C31 6.6 33.1 8.6 35.5 10.5C33.1 12.3 31.1 14 28.7 16.5" />
+            </svg>
           </p>
         </div>
       </div>

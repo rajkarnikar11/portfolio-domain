@@ -42,11 +42,16 @@ export function Header({ email, location }: { email: string; location: string })
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    // lock html only: it propagates to the viewport. Locking body too would make it a
+    // scroll container and the sticky header would scroll away with the page.
+    const root = document.documentElement;
+    root.style.overflow = open ? "hidden" : "";
+    root.style.overscrollBehavior = open ? "none" : "";
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = "";
+      root.style.overflow = "";
+      root.style.overscrollBehavior = "";
       window.removeEventListener("keydown", onKey);
     };
   }, [open]);
@@ -112,7 +117,7 @@ export function Header({ email, location }: { email: string; location: string })
         data-open={open ? "" : undefined}
         inert={!open}
         style={{ "--mx": `${origin.x}px`, "--my": `${origin.y}px` } as CSSProperties}
-        className="mm-panel fixed inset-0 z-30 overflow-y-auto bg-ivory px-6 pb-10 pt-[80px] md:px-8 md:pt-[104px] lg:hidden"
+        className="mm-panel fixed inset-0 z-30 overflow-y-auto overscroll-contain bg-ivory px-6 pb-10 pt-[80px] md:px-8 md:pt-[104px] lg:hidden"
       >
         <nav aria-label="Mobile">
           {links.map((l, i) => (
