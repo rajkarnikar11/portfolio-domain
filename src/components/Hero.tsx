@@ -54,7 +54,7 @@ export function Hero({ s }: { s: SiteSettings }) {
         <div className="flex max-w-[520px] flex-col pl-1">
           <div className="flex gap-3.5">
             <div className="flex flex-col items-center">
-              {/* hand-drawn ring, then a wobbly line that draws down to the NOW dot */}
+              {/* hand-drawn ring, then a wobbly line down to the NOW dot */}
               <svg className="tl-ring h-3.5 w-3.5 flex-none" viewBox="0 0 14 14" fill="none" stroke="#8C2B42" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path pathLength={1} d="M7 1.4C10.2 1.2 12.7 3.8 12.6 7C12.5 10.2 10 12.7 6.9 12.6C3.7 12.5 1.3 10 1.4 6.8C1.5 3.8 3.7 1.6 6.6 1.4C7.6 1.3 8.6 1.5 9.4 1.9" />
               </svg>
