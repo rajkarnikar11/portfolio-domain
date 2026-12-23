@@ -23,7 +23,7 @@ function Title({ text }: { text: string }) {
                     <span className="relative z-[1]">{final}</span>
                     <span className="sq-wrap" aria-hidden="true">
                       <svg className="sq-line" viewBox="0 -3 200 26" preserveAspectRatio="none" fill="none" stroke="#A8843F" strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M3 8 C 50 10, 90 10, 120 8 C 150 6, 162 0, 150 0 C 136 0, 140 16, 160 16 C 174 16, 185 9, 191 1" />
+                        <path pathLength={1} d="M3 8 C 50 10, 90 10, 120 8 C 150 6, 162 0, 150 0 C 136 0, 140 16, 160 16 C 174 16, 185 9, 191 1" />
                       </svg>
                     </span>
                   </span>

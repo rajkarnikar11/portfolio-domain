@@ -188,7 +188,6 @@ body {
   bottom: -21px;
   width: 108%;
   height: 28px;
-  overflow: hidden;
   pointer-events: none;
 }
 
@@ -199,23 +198,21 @@ body {
   overflow: visible;
 }
 
-/* Wipe reveal: a cover in the section colour slides away. transform-only, so it runs on the
-   compositor and stays smooth even while the main thread is busy. */
-.sq-wrap::after {
-  content: "";
-  position: absolute;
-  inset: -2px;
-  background: var(--color-blush);
-  will-change: transform;
+/* Hand-drawn: the pen follows the stroke itself (dash offset), so the line is traced along its
+   curve instead of being revealed left to right. Resting state before the heading is in view
+   is fully hidden. */
+.sq-line path {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1.02;
 }
 
-.sq-go .sq-wrap::after {
-  animation: sqWipe 1.1s linear 0.2s forwards;
+.sq-go .sq-line path {
+  animation: sqDraw 0.7s linear 0.1s forwards;
 }
 
-@keyframes sqWipe {
+@keyframes sqDraw {
   to {
-    transform: translateX(102%);
+    stroke-dashoffset: 0;
   }
 }
 
@@ -231,7 +228,7 @@ body {
 }
 
 .sq-go .sqdot {
-  animation: sqDot 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) 1.3s both;
+  animation: sqDot 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) 0.8s both;
 }
 
 @keyframes sqDot {
@@ -260,10 +257,10 @@ body {
     transform: none;
   }
 
-  .sq-wrap::after,
-  .sq-go .sq-wrap::after {
+  .sq-line path,
+  .sq-go .sq-line path {
     animation: none;
-    display: none;
+    stroke-dashoffset: 0;
   }
 }
 
