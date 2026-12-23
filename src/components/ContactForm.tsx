@@ -2,6 +2,7 @@
 
 import Script from "next/script";
 import { useState } from "react";
+import { TalkButton } from "./TalkButton";
 
 const field =
   "min-h-12 box-border rounded-[10px] border border-[rgba(250,246,241,.3)] bg-[rgba(250,246,241,.06)] px-3.5 text-white [font:inherit] placeholder:text-[rgba(250,246,241,.45)]";
@@ -91,13 +92,9 @@ export function ContactForm({ email }: { email: string }) {
         <p role="alert" className="m-0 text-[14px] text-[#F2B8C2]">{error}</p>
       )}
 
-      <button
-        type="submit"
-        disabled={status === "sending"}
-        className="min-h-[52px] self-start rounded-full border-0 bg-gold px-[26px] text-[16px] font-semibold text-white [font:inherit] font-semibold cursor-pointer disabled:opacity-60 max-md:w-full max-md:self-stretch"
-      >
-        {status === "sending" ? "Sending…" : "Send enquiry →"}
-      </button>
+      <TalkButton submit disabled={status === "sending"} className="self-start max-md:w-full max-md:self-stretch">
+        {status === "sending" ? "Sending…" : "Send enquiry"}
+      </TalkButton>
     </form>
   );
 }

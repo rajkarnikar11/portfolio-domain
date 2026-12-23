@@ -8,6 +8,9 @@ type Props = {
   /** Classes for the hand-drawn arrow, e.g. to hide it on small screens. */
   arrowClassName?: string;
   onClick?: MouseEventHandler<HTMLAnchorElement>;
+  /** Render as a form submit <button> instead of a link. */
+  submit?: boolean;
+  disabled?: boolean;
 };
 
 /**
@@ -21,13 +24,17 @@ export function TalkButton({
   className = "",
   arrowClassName = "",
   onClick,
+  submit = false,
+  disabled = false,
 }: Props) {
+  const cls = `talk-btn relative isolate inline-flex h-[52px] w-[190px] items-center justify-center gap-1.5 overflow-hidden rounded-full bg-gold font-nav text-[15px] font-semibold whitespace-nowrap text-white no-underline ${submit ? "cursor-pointer border-0 p-0 disabled:opacity-60" : ""} ${className}`;
+  const Tag = submit ? "button" : "a";
+  const tagProps = submit
+    ? { type: "submit" as const, disabled }
+    : { href, onClick };
   return (
-    <a
-      href={href}
-      onClick={onClick}
-      className={`talk-btn relative isolate inline-flex h-[52px] w-[190px] items-center justify-center gap-1.5 overflow-hidden rounded-full bg-gold font-nav text-[15px] font-semibold whitespace-nowrap text-white no-underline ${className}`}
-    >
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    <Tag {...(tagProps as any)} className={cls}>
       <svg
         className="tb-scribble pointer-events-none absolute inset-0 -z-10 h-full w-full"
         viewBox="0 0 190 52"
@@ -67,6 +74,6 @@ export function TalkButton({
         />
         <path className="tb-head" pathLength={1} d="M28.5 4.5C31 6.6 33.1 8.6 35.5 10.5C33.1 12.3 31.1 14 28.7 16.5" />
       </svg>
-    </a>
+    </Tag>
   );
 }
