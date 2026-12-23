@@ -54,18 +54,26 @@ export function Hero({ s }: { s: SiteSettings }) {
         <div className="flex max-w-[520px] flex-col pl-1">
           <div className="flex gap-3.5">
             <div className="flex flex-col items-center">
-              <span className="box-border h-3 w-3 rounded-full border-2 border-wine" aria-hidden="true" />
-              <span className="min-h-7 w-[3px] flex-1 bg-wine" aria-hidden="true" />
+              {/* hand-drawn ring, then a wobbly line that draws down to the NOW dot */}
+              <svg className="tl-ring h-3.5 w-3.5 flex-none" viewBox="0 0 14 14" fill="none" stroke="#8C2B42" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path pathLength={1} d="M7 1.4C10.2 1.2 12.7 3.8 12.6 7C12.5 10.2 10 12.7 6.9 12.6C3.7 12.5 1.3 10 1.4 6.8C1.5 3.8 3.7 1.6 6.6 1.4C7.6 1.3 8.6 1.5 9.4 1.9" />
+              </svg>
+              <svg className="tl-line min-h-7 w-2.5 flex-1" viewBox="0 0 10 100" preserveAspectRatio="none" fill="none" stroke="#8C2B42" strokeWidth={2} strokeLinecap="round" aria-hidden="true">
+                <path vectorEffect="non-scaling-stroke" d="M5 0C6.6 24 3.4 52 5 76C5.4 88 5 94 5 100" />
+              </svg>
             </div>
             <div className="pb-3.5">
-              <span className="font-mono text-[11px] text-wine md:text-[12px]">{yearsOfExperience()} YEARS</span>
+              <span className="block font-mono text-[11px] leading-3.5 text-wine md:text-[12px]">{yearsOfExperience()} YEARS</span>
               <p className="mt-0.5 mb-0 text-[14px] leading-normal text-mute md:text-[15px]">{s.yearsLine}</p>
             </div>
           </div>
           <div className="flex gap-3.5">
-            <span className="h-3 w-3 flex-none rounded-full bg-wine" aria-hidden="true" />
+            {/* slightly imperfect filled dot */}
+            <svg className="tl-now h-3.5 w-3.5 flex-none" viewBox="0 0 14 14" fill="#8C2B42" stroke="#8C2B42" strokeWidth={0.8} strokeLinejoin="round" aria-hidden="true">
+              <path d="M7.1 1.9C9.9 1.8 12.1 4.1 12 6.9C11.9 9.8 9.7 12.1 6.9 12C4.1 11.9 1.9 9.7 2 6.9C2.1 4.2 4.3 2 7.1 1.9Z" />
+            </svg>
             <div>
-              <span className="font-mono text-[11px] text-wine md:text-[12px]">NOW</span>
+              <span className="block font-mono text-[11px] leading-3.5 text-wine md:text-[12px]">NOW</span>
               <p className="mt-0.5 mb-0 text-[14px] font-medium leading-normal text-ox md:text-[15px]">{s.nowLine}</p>
             </div>
           </div>
