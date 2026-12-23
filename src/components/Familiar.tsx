@@ -18,8 +18,10 @@ function Title({ text }: { text: string }) {
             {last ? (
               <>
                 {words.join(" ")}{words.length ? " " : ""}
-                <span className="squiggle">{final}</span>
-                <span className="sqdot" aria-hidden="true" />
+                <span className="whitespace-nowrap">
+                  <span className="squiggle">{final}</span>
+                  <span className="sqdot" aria-hidden="true" />
+                </span>
               </>
             ) : (
               line
