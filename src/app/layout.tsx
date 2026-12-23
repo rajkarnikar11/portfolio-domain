@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import "./globals.css";
+import { ClickTracker } from "@/components/ClickTracker";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en-GB">
       <body>
         {children}
+        <ClickTracker />
         {/* Umami Cloud analytics. Switched off with NEXT_PUBLIC_ANALYTICS=off (set in .env.local). */}
         {process.env.NEXT_PUBLIC_ANALYTICS !== "off" && (
           <Script
