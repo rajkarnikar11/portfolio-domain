@@ -92,6 +92,7 @@ export function Familiar({ title, closing, cards }: { title: string; closing: st
               key={c.title}
               type="button"
               className="dot-btn"
+              data-track-label="Cards carousel dot"
               aria-label={`Show card ${i + 1} of ${cards.length}: ${c.title}`}
               aria-current={i === active ? "true" : undefined}
               onClick={() => goTo(i)}

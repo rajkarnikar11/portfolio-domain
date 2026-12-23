@@ -99,7 +99,7 @@ export function Faq({ items }: { items: FaqItem[] }) {
           <div>
             <div className="chips" ref={chips} onScroll={onChipsScroll} role="group" aria-label="Jump to question">
               {items.map((it, i) => (
-                <button key={it.question} type="button" aria-pressed={active === i} onClick={() => go(i)}>
+                <button key={it.question} type="button" data-track-event="faq-open" data-track-label={it.chip || it.question} aria-pressed={active === i} onClick={() => go(i)}>
                   {it.chip || it.question}
                 </button>
               ))}
@@ -110,6 +110,7 @@ export function Faq({ items }: { items: FaqItem[] }) {
                   key={i}
                   type="button"
                   className="dot-btn"
+                  data-track-label="FAQ carousel dot"
                   aria-label={`Show question set ${i + 1} of ${dots}`}
                   aria-current={i === dot ? "true" : undefined}
                   onClick={() => goToDot(i)}

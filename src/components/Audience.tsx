@@ -192,6 +192,8 @@ export function Audience({ title, intro, tabs, email }: { title: string; intro: 
               <button
                 key={t.tabLabel}
                 role="tab"
+                data-track-event="audience-tab"
+                data-track-label={t.tabLabel}
                 id={`${uid}-t${i}`}
                 aria-selected={active === i}
                 aria-controls={`${uid}-p${i}`}

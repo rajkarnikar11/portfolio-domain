@@ -1,17 +1,22 @@
 "use client";
 
 import Script from "next/script";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { TalkButton } from "./TalkButton";
 
 const field =
   "min-h-12 box-border rounded-[10px] border border-[rgba(250,246,241,.3)] bg-[rgba(250,246,241,.06)] px-3.5 text-white [font:inherit] placeholder:text-[rgba(250,246,241,.45)]";
+
+function track(event: string, data?: Record<string, unknown>) {
+  window.umami?.track(event, data);
+}
 
 type Status = "idle" | "sending" | "sent" | "error";
 
 export function ContactForm({ email }: { email: string }) {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
+  const started = useRef(false);
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -28,9 +33,11 @@ export function ContactForm({ email }: { email: string }) {
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(json.error || "Something went wrong.");
+      track("contact-submitted", { type: String(data.type || "") });
       form.reset();
       setStatus("sent");
     } catch (err) {
+      track("contact-failed", { reason: err instanceof Error ? err.message.slice(0, 80) : "unknown" });
       setError(err instanceof Error ? err.message : "Something went wrong.");
       setStatus("error");
     }
@@ -46,7 +53,13 @@ export function ContactForm({ email }: { email: string }) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-3.5" aria-label="Enquiry form" noValidate={false}>
+    <form
+      onSubmit={onSubmit}
+      onFocus={() => {
+        if (started.current) return;
+        started.current = true;
+        track("contact-started");
+      }} className="flex flex-col gap-3.5" aria-label="Enquiry form" noValidate={false}>
       {siteKey && <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="lazyOnload" />}
       <label className="flex flex-col gap-1.5 text-[14px]">
         Your name
