@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ProblemCard } from "@/lib/types";
 import { Icon } from "./Icon";
 
@@ -36,6 +36,23 @@ function Title({ text }: { text: string }) {
 export function Familiar({ title, closing, cards }: { title: string; closing: string; cards: ProblemCard[] }) {
   const rail = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
+  const heading = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    const el = heading.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          el.classList.add("sq-go");
+          io.disconnect();
+        }
+      },
+      { threshold: 0.6 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   const onScroll = () => {
     const el = rail.current;
@@ -61,7 +78,7 @@ export function Familiar({ title, closing, cards }: { title: string; closing: st
       <div className="mx-auto flex max-w-[1200px] flex-col gap-[26px] px-0 pb-[52px] pt-14 md:gap-10 md:px-8 md:py-28">
         <div className="flex max-w-[720px] flex-col gap-3 px-6 md:px-0">
           <span className="font-mono text-[12px] text-wine md:text-[14px]">Sound familiar?</span>
-          <h2 className="m-0 font-head text-[32px] font-semibold leading-[1.1] tracking-[-0.025em] md:text-[44px]">
+          <h2 ref={heading} className="m-0 font-head text-[32px] font-semibold leading-[1.1] tracking-[-0.025em] md:text-[44px]">
             <Title text={title} />
           </h2>
         </div>

@@ -191,7 +191,10 @@ body {
   height: 28px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -3 200 26' preserveAspectRatio='none'%3E%3Cpath d='M3 8 C 50 10, 90 10, 120 8 C 150 6, 162 0, 150 0 C 136 0, 140 16, 160 16 C 174 16, 185 9, 191 1' fill='none' stroke='%23A8843F' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left center / 100% 100% no-repeat;
   clip-path: inset(0 100% 0 0);
-  animation: sqDraw 1s cubic-bezier(0.6, 0.1, 0.2, 1) 0.3s forwards, sqWiggle 4s ease-in-out 1.6s infinite;
+}
+
+.sq-go .squiggle::after {
+  animation: sqDraw 1s cubic-bezier(0.6, 0.1, 0.2, 1) 0.3s forwards;
 }
 
 .sqdot {
@@ -202,6 +205,10 @@ body {
   border-radius: 50%;
   background: #a8843f;
   transform-origin: center;
+  transform: scale(0);
+}
+
+.sq-go .sqdot {
   animation: sqDot 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) 1.2s both;
 }
 
@@ -230,11 +237,14 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sqdot {
+  .sqdot,
+  .sq-go .sqdot {
     animation: none;
+    transform: none;
   }
 
-  .squiggle::after {
+  .squiggle::after,
+  .sq-go .squiggle::after {
     animation: none;
     clip-path: none;
   }
