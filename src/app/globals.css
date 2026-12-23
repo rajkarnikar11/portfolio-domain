@@ -732,7 +732,7 @@ body {
 
 .acc[open] .ai {
   background: #35181f;
-  color: #c9a45c;
+  color: #faf6f1;
 }
 
 .acc .accb {
@@ -740,7 +740,23 @@ body {
   flex-direction: column;
   gap: 14px;
   padding: 4px 0 24px;
-  animation: whoUp 0.4s ease both;
+}
+
+/* smooth open/close (Chromium/Safari with ::details-content; others toggle instantly) */
+.acc {
+  interpolate-size: allow-keywords;
+}
+
+.acc::details-content {
+  block-size: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: block-size 0.4s ease, opacity 0.3s ease, content-visibility 0.4s allow-discrete;
+}
+
+.acc[open]::details-content {
+  block-size: auto;
+  opacity: 1;
 }
 
 .pm {
@@ -775,9 +791,12 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
 
-  #who .pan.on .fchip,
-  .acc .accb {
+  #who .pan.on .fchip {
     animation: none;
+  }
+
+  .acc::details-content {
+    transition: none;
   }
 
   #who .track,
