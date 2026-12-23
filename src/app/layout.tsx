@@ -18,6 +18,8 @@ export const metadata: Metadata = {
   },
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
+  // Google Search Console ownership. Keep this, or verification can lapse.
+  verification: { google: "HQ1N5gQR5vXwcN96kGXWU-P1W_cyNHIoc3Uq6Xq6cds" },
 };
 
 export const viewport: Viewport = { themeColor: "#FAF6F1", width: "device-width", initialScale: 1 };
