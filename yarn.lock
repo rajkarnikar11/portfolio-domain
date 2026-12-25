@@ -5000,6 +5000,11 @@ html-parse-stringify@^4.0.1:
   resolved "https://registry.npmjs.org/html-parse-stringify/-/html-parse-stringify-4.0.1.tgz"
   integrity sha512-0zHsZJrK7S3K2aucXWL6ycoYJ/iNtIcFHC/nYQgFklPtrv5LpJctIiSCroWZWeuoXvuyFdzp6KzjJQ+OT5MfFw==
 
+html-to-image@^2.3.5:
+  version "2.3.5"
+  resolved "https://registry.npmjs.org/html-to-image/-/html-to-image-2.3.5.tgz"
+  integrity sha512-tu3wuiJuIF3NWxzHmS41K1Ba1d31nMZDrscolIockQ4Ex0xiA7GTJQofUDnppz8IQSGxrLnBITN3Na3ToMNCxA==
+
 html-void-elements@^3.0.0:
   version "3.0.0"
   resolved "https://registry.npmjs.org/html-void-elements/-/html-void-elements-3.0.0.tgz"
