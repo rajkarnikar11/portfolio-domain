@@ -15,6 +15,13 @@ const glyphs = [
   <path key="3" d="M5 21V4M5 4h12l-2.5 4L17 12H5" />,
 ];
 
+// Sketched connector arrows: a bowed pen stroke, a looser second pass, and an uneven two-stroke head.
+const arrows = [
+  { shaft: "M11 1C7.5 28 8.5 66 12.5 99M13.5 8C11 30 10.5 52 12 72", head: "M4.5 1.5C7.5 5 10 8.5 13 12.5M20.5 0C17 2.5 14 6.5 11 12" },
+  { shaft: "M13 0C16.5 32 15 70 11.5 99M10.5 24C13.5 46 14 68 12.5 90", head: "M3.5 0C7 3.5 10 7 13 12M19 2C16 4.5 13.5 8 11 12.5" },
+  { shaft: "M10.5 2C8.5 34 9.5 68 12 99M13 4C10.5 22 10 40 10.5 58", head: "M5 2C7 5.5 9.5 9 13 12.5M21 1C17.5 4 14.5 7 11 11.5" },
+];
+
 export function Steps({ title, steps }: { title: string; steps: Step[] }) {
   return (
     <section id="process" className="bg-ivory text-ox">
@@ -30,7 +37,16 @@ export function Steps({ title, steps }: { title: string; steps: Step[] }) {
             const last = i === steps.length - 1;
             return (
               <li key={st.title} className={`relative grid grid-cols-[56px_1fr] gap-7 ${last ? "" : "pb-11"}`}>
-                {!last && <span aria-hidden="true" className="absolute bottom-1.5 left-[27px] top-[62px] w-0.5 rounded-sm bg-line" />}
+                {!last && (
+                  <span aria-hidden="true" className="absolute bottom-1.5 left-4 top-[62px] flex w-6 flex-col text-line">
+                    <svg viewBox="0 0 24 100" preserveAspectRatio="none" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="min-h-0 w-full flex-1 overflow-visible">
+                      <path vectorEffect="non-scaling-stroke" d={arrows[i % arrows.length].shaft} />
+                    </svg>
+                    <svg width="24" height="14" viewBox="0 0 24 14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="-mt-[11px] shrink-0 overflow-visible">
+                      <path d={arrows[i % arrows.length].head} />
+                    </svg>
+                  </span>
+                )}
                 <span className="relative inline-flex h-14 w-14 items-center justify-center" style={{ color: sh.color }}>
                   <svg viewBox="0 0 56 56" aria-hidden="true" className="absolute inset-0 h-full w-full overflow-visible">
                     <path d={sh.d} fill={sh.fill} stroke={sh.stroke} strokeWidth={sh.stroke ? 1 : undefined} />
